@@ -26,15 +26,33 @@ button{font:inherit;color:inherit}
 .meters{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:11px}
 .mt{position:relative;font-size:11.5px;font-weight:700}
 .mt b{display:flex;justify-content:space-between;font-weight:800}
-.mt b span{font:600 11px 'IBM Plex Mono',monospace}
+.mt b>span:last-child{font:600 11px 'IBM Plex Mono',monospace}
 .bar{height:11px;border:2px solid var(--ink);border-radius:6px;background:#fff;overflow:hidden;margin-top:3px}
 .bar i{display:block;height:100%;width:50%;transition:width .6s}
 #mE .bar i{background:var(--sun)}#mF .bar i{background:#5fc4d9}#mM .bar i{background:var(--tom)}
+.status{display:grid;grid-template-columns:74px 1fr;gap:11px;margin-top:14px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:9px 11px 10px}
+.sface{width:74px;height:74px;border-radius:50%;border:3px solid var(--ink);background:#ffe7b0;overflow:hidden}
+.sface svg{width:100%;height:100%;display:block}
+.mood{font-size:13px;font-weight:700;line-height:1.2}
+.mood span{font-weight:800;color:var(--tom)}
+.status .mt{margin-top:5px;font-size:12.5px}
+.status .mt b{justify-content:flex-start}
+.status .mt b>span:last-child{margin-left:auto}
+.status .bar{height:13px}
+.ic{display:inline-block;width:18px}
+.mt.low .bar{border-color:var(--tom);animation:pulse .7s ease-in-out infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 3px rgba(226,85,63,.4)}}
+.inv{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;font-size:11.5px}
+.inv span{border:2px solid var(--ink);border-radius:99px;padding:0 6px;background:#fff8e8;font-weight:700;white-space:nowrap}
+.inv em{font-style:normal;opacity:.6;font-weight:600}
 .chip{position:absolute;right:0;top:-9px;font:600 12px 'IBM Plex Mono',monospace;padding:1px 5px;border-radius:6px;background:var(--teal);color:#fff;animation:chip 1.5s ease-out forwards;pointer-events:none}
 .chip.dn{background:var(--tom)}
 @keyframes chip{0%{transform:translateY(6px);opacity:0}15%{transform:none;opacity:1}80%{opacity:1}100%{transform:translateY(-12px);opacity:0}}
 .stage{position:relative;border:3px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);background:#fff;aspect-ratio:360/250}
 .stage>svg{display:block;width:100%;height:100%}
+#who,#car{transition:transform 1.1s ease-in-out;transform-origin:0 0}
+.walk .bob{animation:bob .26s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-5px)}}
 #miau{display:none}
 .stage.pc{aspect-ratio:auto}
 .stage.pc>svg{display:none}
@@ -98,6 +116,52 @@ table.g{width:100%;border-collapse:collapse;background:#fff;font-size:9.5px;tabl
 .kpi b{display:block;font-size:16px;color:#183a8c}
 .av{position:absolute;right:8px;bottom:22px;width:62px;height:62px;border-radius:50%;border:3px solid var(--ink);background:#f3e3cf;overflow:hidden;z-index:3}
 .av svg{width:100%;height:100%;display:block}
+.cel{position:relative;min-height:262px;background:radial-gradient(circle at 60% 35%,#463c63,#15111c);display:flex;justify-content:flex-end;align-items:center;padding:12px 18px 12px 0}
+.ph{width:186px;height:238px;border:6px solid #0d0d12;border-radius:26px;background:#fff;overflow:hidden;position:relative;box-shadow:0 0 0 2px #555,0 10px 30px rgba(0,0,0,.5);font:12px/1.3 'Bricolage Grotesque',sans-serif;color:#111}
+.ph .nt{height:16px;display:flex;justify-content:space-between;padding:2px 12px 0;font:600 9px 'IBM Plex Mono',monospace}
+.ph .app{display:flex;align-items:center;justify-content:space-between;padding:2px 10px 4px;border-bottom:1px solid #eee}
+.fg{font:800 italic 17px 'Bricolage Grotesque',sans-serif;background:linear-gradient(90deg,#e2553f,#8d76c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lock{position:absolute;inset:0;background:linear-gradient(#2f8f87,#8d76c8);color:#fff;padding:22px 10px;text-align:center}
+.lock .bigt{font:600 40px/1.1 'IBM Plex Mono',monospace}
+.notif{background:rgba(255,255,255,.9);color:#111;border-radius:10px;padding:5px 7px;margin-top:7px;text-align:left;font-size:10.5px}
+.srch{margin:6px 8px;background:#f0f0f3;border-radius:8px;padding:5px 8px;font-size:12px}
+.srch b{border-right:2px solid #111;padding-right:1px}
+.res{display:flex;align-items:center;gap:7px;padding:5px 10px;font-size:11.5px;line-height:1.2}
+.ava{width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid #e2553f;flex:none}
+.ava.sm{width:22px;height:22px}
+.res small{display:block;color:#777;font-size:9.5px}
+.post .hd{display:flex;align-items:center;gap:6px;padding:3px 8px;font-weight:800;font-size:11px}
+.post .pic{height:118px;position:relative;overflow:hidden}
+.bh{position:absolute;right:6px;bottom:2px;font-size:34px;line-height:1;color:#e2553f;text-shadow:0 0 4px #fff,0 0 10px #fff}
+.post .acts2{padding:2px 8px;font-size:15px;letter-spacing:5px}
+.post .cap{padding:0 8px;font-size:9.5px;line-height:1.25}
+.av.big{left:8px;right:auto;bottom:12px;width:92px;height:92px}
+.hrt{position:absolute;left:10px;bottom:110px;font-size:17px;z-index:4;animation:flt 1.4s ease-in-out infinite alternate}
+@keyframes flt{to{transform:translateY(-8px)}}
+.vp{position:relative;height:192px;overflow:hidden}
+.scrl{animation:rola 3.2s ease-in-out infinite alternate}
+.scrl.fim{animation:none;transform:translateY(-150px)}
+@keyframes rola{0%,15%{transform:translateY(0)}100%{transform:translateY(-150px)}}
+.rest{margin:3px 8px;display:inline-block;background:#eee;border-radius:99px;padding:1px 7px;font-size:8.5px;font-weight:700;color:#555}
+.hl{display:flex;gap:8px;padding:0 10px 6px}
+.hl span{width:26px;height:26px;border-radius:50%;border:2px solid #bbb;display:flex;align-items:center;justify-content:center;font-size:11px}
+.pf .top{display:flex;gap:6px;align-items:center;padding:6px 8px 2px}
+.ava.lg{width:42px;height:42px}
+.stt{display:flex;gap:4px;font-size:8px;text-align:center;line-height:1.15}
+.stt b{display:block;font-size:10.5px}
+.bio{padding:2px 10px;font-size:10px;line-height:1.25}
+.flw{margin:4px 10px 6px;background:#efefef;border-radius:6px;text-align:center;font-weight:800;font-size:10px;padding:3px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid>div{aspect-ratio:1/1;overflow:hidden}
+.grid i{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-style:normal;font-size:22px}
+.dedo{position:absolute;right:14px;bottom:18px;font-size:26px;animation:dedo 1.3s ease-in-out infinite}
+@keyframes dedo{0%{transform:translateY(24px);opacity:0}30%{opacity:1}100%{transform:translateY(-44px);opacity:0}}
+.ph.dk{background:#0c1014;color:#f5f5f5}
+.ph.dk .app{border-color:#262a30}.ph.dk .srch,.ph.dk .flw,.ph.dk .rest{background:#262a30;color:#f5f5f5}
+.ph.dk .res small{color:#9aa}.ph.dk .hl span{border-color:#555}.ph.dk .post .acts2 span{color:#f5f5f5!important}.ph.dk .post .acts2 span:first-child{color:#e2553f!important}
+.btns{display:flex;gap:4px;margin:4px 8px 6px}.btns .flw{flex:1;margin:0}
+.avw{position:relative;padding-top:10px}.nota{position:absolute;top:-2px;left:-4px;background:#3a3f46;color:#ddd;font-size:6.5px;border-radius:8px;padding:2px 4px;white-space:nowrap;z-index:2}
+.ph.dk .bio span{color:#8ea6ff!important}
 /* transformacao */
 .k1,.k2,.k3,.k4,.k5,.sp{opacity:0;transition:opacity .5s}
 .mo.m1 .k1,.mo.m2 .k2,.mo.m3 .k3,.mo.m4 .k4,.mo.m5 .k5{opacity:1}
@@ -135,7 +199,7 @@ table.g{width:100%;border-collapse:collapse;background:#fff;font-size:9.5px;tabl
     <h1 class="title">Jogue o jogo da <em>sua</em> vida.</h1>
     <p class="lead">Um dia inteirinho, do despertador ao banho da noite. A protagonista é você, e todas as escolhas também.</p>
     <button class="big" id="start" type="button">Começar o dia ▶</button>
-    <p class="fine">Uns 5 minutos · com som · ninguém vai ver suas escolhas (talvez o gato)</p>
+    <p class="fine">Uns 5 minutos · com som · ninguém vai ver suas escolhas (talvez o espelho)</p>
   </section>
 
   <section class="scr" id="game">
@@ -146,15 +210,20 @@ table.g{width:100%;border-collapse:collapse;background:#fff;font-size:9.5px;tabl
       <button type="button" id="mute">Som: ligado</button>
     </div>
     <div class="day"><i id="dayb"></i></div>
-    <div class="meters">
-      <div class="mt" id="mE"><b>Energia <span>0</span></b><div class="bar"><i></i></div></div>
-      <div class="mt" id="mF"><b>Frescor <span>0</span></b><div class="bar"><i></i></div></div>
-      <div class="mt" id="mM"><b>Moral <span>0</span></b><div class="bar"><i></i></div></div>
-    </div>
     <div class="stage" id="stage">
       <svg id="sv" viewBox="0 0 360 250" role="img" aria-label="Cena do dia"></svg>
       <div id="miau"></div>
       <div class="tr" id="tr"><div class="ic"></div><div class="big" id="trc">06:10</div><small id="trt"></small></div>
+    </div>
+    <div class="status">
+      <div class="sface"><svg id="sface" viewBox="38 16 64 70" aria-hidden="true"></svg></div>
+      <div>
+        <div class="mood">Estado: <span id="mood">sonolenta</span></div>
+        <div class="mt" id="mE"><b><span class="ic">⚡</span>Energia <span>0</span></b><div class="bar"><i></i></div></div>
+        <div class="mt" id="mF"><b><span class="ic">🫧</span>Frescor <span>0</span></b><div class="bar"><i></i></div></div>
+        <div class="mt" id="mM"><b><span class="ic">🤝</span>Moral no escritório <span>0</span></b><div class="bar"><i></i></div></div>
+        <div class="inv" id="inv"></div>
+      </div>
     </div>
     <div class="card" id="card"><div class="lb" id="lb"></div><p id="txt"></p></div>
     <div class="opts" id="opts"></div>
@@ -163,7 +232,7 @@ table.g{width:100%;border-collapse:collapse;background:#fff;font-size:9.5px;tabl
   <section class="scr" id="end">
     <div class="kick">Fim do dia · 22:00</div>
     <h2 class="title" id="rt"></h2>
-    <div class="cover" style="background:#cfe9e5"><svg id="endart" viewBox="0 0 360 230" role="img" aria-label="Uma gata de óculos redondos, ao lado de um gato cinza de bigode branco"></svg></div>
+    <div class="cover" style="background:#cfe9e5"><svg id="endart" viewBox="0 0 360 230" role="img" aria-label="Uma gata de óculos redondos e colar dourado"></svg></div>
     <div class="meters" id="rmeters" style="margin-top:16px"></div>
     <div class="badges" id="rb"></div>
     <p class="praise" id="rp"></p>
@@ -192,7 +261,7 @@ function initAudio(){
     shaper=ac.createWaveShaper();shaper.curve=curve;
     const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3000;
     const g=ac.createGain();g.gain.value=.13;shaper.connect(lp);lp.connect(g);g.connect(master);
-    drums=ac.createGain();drums.gain.value=.5;drums.connect(master);
+    mus=ac.createGain();mus.gain.value=.6;mus.connect(master);drums=ac.createGain();drums.gain.value=.5;drums.connect(master);
     noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);
     const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     return true;
@@ -209,27 +278,58 @@ function bass(root,t){const o=ac.createOscillator(),g=ac.createGain();o.type='tr
 function noise(t,type,freq,peak,dur){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;f.type=type;f.frequency.value=freq;env(g,t,peak,dur);s.connect(f);f.connect(g);g.connect(drums);s.start(t);s.stop(t+dur+.03)}
 function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.1);env(g,t,.95,.15);o.connect(g);g.connect(drums);o.start(t);o.stop(t+.18)}
 function crash(t){if(ac&&ac.state==='running')noise(t||ac.currentTime,'highpass',4500,.5,1.3)}
+let th=null,mus=null;
+const NT=n=>440*Math.pow(2,(n-69)/12);
+function tone(m,t,dur,type,peak,cut){
+  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=NT(m);
+  let out=o;if(cut){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;o.connect(f);out=f}
+  env(g,t,peak,dur);out.connect(g);g.connect(mus);o.start(t);o.stop(t+dur+.05);
+}
+function kickS(t,p){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+.1);env(g,t,p,.16);o.connect(g);g.connect(drums);o.start(t);o.stop(t+.2)}
+/* uma trilha para cada clima do dia */
+const THEMES={
+  manha:{bpm:72,ch:[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]],play(i,t,d){const b=(i>>4)%4,s=i&15,c=this.ch[b],P={0:0,3:1,6:2,8:3,11:2,14:1};
+    if(s in P)tone(c[P[s]]+12,t,1.1,'sine',.09);
+    if(s===0)c.slice(0,3).forEach(m=>tone(m-12,t,d*15,'triangle',.03,900));
+    if(s===12&&b===3)tone(79,t,.8,'sine',.06)}},
+  bossa:{bpm:100,ch:[[62,65,69,72],[59,62,65,67],[60,64,67,71],[61,64,67,69]],rt:[38,43,36,45],play(i,t,d){const b=(i>>4)%4,s=i&15,c=this.ch[b],r=this.rt[b];
+    if(s===0||s===8)tone(r,t,d*3,'sine',.24,600);
+    if(s===6||s===14)tone(r+7,t,d*2,'sine',.2,600);
+    if([0,3,6,10,13].includes(s))c.forEach(m=>tone(m,t,d*1.6,'triangle',.032,1800));
+    if(s%2===0)noise(t,'highpass',8000,.05,.03);
+    if([3,7,11,14].includes(s))noise(t,'bandpass',3200,.1,.03)}},
+  miau:{bpm:132,mel:[0,-1,2,-1,4,3,-1,2,1,-1,3,-1,5,-1,4,-1,0,-1,2,-1,4,5,-1,4,3,-1,2,-1,1,-1,0,-1],nt:[72,74,76,79,81,84],bs:[48,48,53,55],play(i,t,d){const s=i%32,b=(i>>5)%4,n=this.mel[s];
+    if(n>=0)tone(this.nt[n],t,d*.9,'square',.04,3200);
+    if(i%4===0)tone(this.bs[b],t,d*2,'square',.05,700);
+    if(i%4===2)noise(t,'highpass',7000,.06,.03)}},
+  almoco:{bpm:112,ch:[[65,69,72],[70,74,77],[72,76,79],[65,69,72]],rt:[41,46,48,41],play(i,t,d){const b=(i>>4)%4,s=i&15,c=this.ch[b];
+    if(s%4===2)c.forEach(m=>tone(m,t,.14,'triangle',.045,2200));
+    if(s%4===0)tone(c[(s>>2)%3]+12,t,.28,'triangle',.075);
+    if(s===0||s===8){kickS(t,.5);tone(this.rt[b],t,d*3,'sine',.22,500)}
+    if(s===4||s===12)noise(t,'bandpass',1500,.3,.1)}},
+  noite:{bpm:70,ch:[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],play(i,t,d){const b=(i>>4)%4,s=i&15,c=this.ch[b];
+    if(s===0){c.forEach(m=>{tone(m+12,t,d*12,'sine',.04,1500);tone(m+12.08,t,d*12,'sine',.025,1500)});tone(c[0]-12,t,d*8,'sine',.2,400);kickS(t,.35)}
+    if(s===10){tone(c[3]+12,t,d*5,'sine',.05,2000);kickS(t,.25)}
+    if(s===4||s===12)noise(t,'highpass',6000,.05,.04)}},
+  romance:{bpm:84,ch:[[63,67,70],[60,63,67],[56,60,63],[58,62,65]],mel:[75,0,74,72,70,0,72,0,79,0,77,75,74,0,72,0],play(i,t,d){const b=(i>>4)%4,s=i&15,c=this.ch[b];
+    if(s%2===0){const n=this.mel[(i>>1)%16];if(n)tone(n,t,d*3,'sine',.075)}
+    if(s===0||s===8)c.forEach(m=>tone(m,t,d*8,'triangle',.032,1200));
+    if(s===0)tone(c[0]-24,t,d*12,'sine',.2,400)}},
+  magia:{bpm:96,ar:[72,76,79,83,84,88,91,95],play(i,t,d){
+    tone(this.ar[i%8],t,.6,'sine',.055);
+    if((i&15)===0)[60,64,67,71].forEach(m=>tone(m,t,d*15,'triangle',.035,1200))}},
+  rockS:{bpm:70,play(i,t){const k=i%32,bar=k>>3,e=k&7;let root=[110,87.31,130.81,98][bar];if(bar===3&&e>=4)root=116.54;
+    gtr(root,t,e===0||e===3||e===6);bass(root,t);noise(t,'highpass',7000,.14,.035);
+    if(e===0||e===4||(e===3&&bar%2===1))kick(t);if(e===2||e===6)noise(t,'bandpass',1800,.55,.13);if(k===0&&i%64===0)crash(t)}}
+};
 function schedule(){
-  if(!ac||ac.state!=='running')return;
+  if(!ac||ac.state!=='running'||!th)return;
+  const d=60/th.bpm/4;
   if(nextT<ac.currentTime)nextT=ac.currentTime+.05;
-  while(nextT<ac.currentTime+.35){
-    const i=stepN%32,bar=i>>3,e=i&7;
-    let root=[110,87.31,130.81,98][bar];
-    if(bar===3&&e>=4)root=116.54;
-    gtr(root,nextT,e===0||e===3||e===6);bass(root,nextT);
-    noise(nextT,'highpass',7000,.14,.035);
-    if(e===0||e===4||(e===3&&bar%2===1))kick(nextT);
-    if(e===2||e===6)noise(nextT,'bandpass',1800,.55,.13);
-    if(i===0&&stepN%64===0)crash(nextT);
-    stepN++;nextT+=EI;
-  }
+  while(nextT<ac.currentTime+.3){th.play(stepN,nextT,d);stepN++;nextT+=d}
 }
-function startMusic(){
-  if(timer||!initAudio())return;
-  if(ac.state==='suspended')ac.resume();
-  nextT=ac.currentTime+.08;stepN=0;
-  timer=setInterval(schedule,90);schedule();
-}
+function synth(name){th=THEMES[name]||null;stepN=0;if(ac)nextT=ac.currentTime+.08}
+/* rock de verdade (trechos oficiais de 30 s, servidos pela Apple): so no carro, no show do sofa e no final */
 const TRACKS=[
   'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/10/3b/0c103b26-8f41-bd84-30ce-fb68e47a20b7/mzaf_11324535631769827053.plus.aac.p.m4a',
   'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0c/e5/03/0ce50328-0a6b-cb85-5393-0807999be481/mzaf_2560588539705886086.plus.aac.p.m4a',
@@ -238,7 +338,7 @@ const TRACKS=[
   'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/4d/38/534d38c0-c4e8-b418-42aa-ddae13926215/mzaf_6636817573266706451.plus.aac.p.m4a',
   'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/50/5e/d1505e47-c2e1-b6b8-8a24-42203fd74fd3/mzaf_5670985556925598580.plus.aac.p.m4a'
 ];
-let song=null,songBad=false,songT=null,mode='none',wantSound=false,ti=0,errs=0,fromBlob=false,lastCT=-1,stuck=0;
+let song=null,songBad=false,songT=null,songOn=false,wantSound=false,ti=0,errs=0,fromBlob=false,lastCT=-1,stuck=0,curMus='',songUsed=false;
 let blobOn=!!(window.fetch&&window.URL&&URL.createObjectURL);
 const pre={};
 function warm(i){
@@ -252,12 +352,12 @@ function setTrack(i){ti=i;fromBlob=!!(blobOn&&pre[i]);try{song.src=fromBlob?pre[
 function songInit(){
   try{
     song=new Audio();song.preload='auto';
-    song.addEventListener('ended',()=>{if(mode==='real')nextTrack()});
+    song.addEventListener('ended',()=>{if(songOn)nextTrack()});
     song.addEventListener('playing',()=>{errs=0;warm((ti+1)%TRACKS.length)});
     song.addEventListener('error',()=>{
-      if(fromBlob){blobOn=false;setTrack(ti);if(mode==='real'){song.muted=SND.m;songPlay()}return}
-      if(++errs>=TRACKS.length){songBad=true;if(mode==='real')songFail();return}
-      if(mode==='real')nextTrack();else setTrack((ti+1)%TRACKS.length);
+      if(fromBlob){blobOn=false;setTrack(ti);if(songOn){song.muted=SND.m;songPlay()}return}
+      if(++errs>=TRACKS.length){songBad=true;if(songOn)songFail();return}
+      if(songOn)nextTrack();else setTrack((ti+1)%TRACKS.length);
     });
     setTrack(0);
   }catch(e){song=null;songBad=true}
@@ -265,28 +365,38 @@ function songInit(){
 function songFail(){
   songBad=true;clearTimeout(songT);songT=null;
   try{if(song)song.pause()}catch(e){}
-  if(wantSound&&mode!=='synth'){mode='synth';startMusic()}
+  if(songOn){songOn=false;synth('rockS')}
 }
 function songPlay(){
   let p;try{p=song.play()}catch(e){songFail();return}
-  if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&mode==='real')songFail()});
+  if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&songOn)songFail()});
 }
 function nextTrack(){setTrack((ti+1)%TRACKS.length);song.muted=SND.m;lastCT=-1;stuck=0;songPlay()}
+/* vigia: se a musica acabar, pausar sozinha ou travar, segue para a proxima */
 setInterval(()=>{
-  if(mode!=='real'||!wantSound||document.hidden||!song)return;
+  if(!songOn||!wantSound||document.hidden||!song)return;
   if(song.ended){nextTrack();return}
   if(song.paused){songPlay();return}
   if(song.currentTime===lastCT){if(++stuck>=3)nextTrack()}else{stuck=0;lastCT=song.currentTime}
 },2500);
-function soundOn(next){
+function soundOn(){
   wantSound=true;
-  if(initAudio()&&ac.state==='suspended')ac.resume();
-  if(mode==='synth'){if(!timer)startMusic();return}
-  if(!song||songBad){mode='synth';startMusic();return}
-  if(mode==='real'){if(next)nextTrack();else if(song.paused)songPlay();return}
-  mode='real';song.muted=SND.m;songPlay();
-  clearTimeout(songT);
-  songT=setTimeout(()=>{songT=null;if(mode==='real'&&!document.hidden&&!(song.currentTime>0)&&ti===0)songFail()},5000);
+  if(initAudio()){if(ac.state==='suspended')ac.resume();if(!timer)timer=setInterval(schedule,90)}
+  /* destrava o player dentro do clique, para o rock do carro poder tocar depois */
+  if(song&&!songBad&&!songUsed){try{song.muted=true;const p=song.play();if(p&&p.then)p.then(()=>{if(!songOn)song.pause();song.muted=SND.m}).catch(()=>{})}catch(e){}}
+}
+function music(name){
+  if(!wantSound||!name||name===curMus)return;
+  curMus=name;
+  if(name==='rock'&&song&&!songBad){
+    synth(null);songOn=true;song.muted=SND.m;
+    if(songUsed)nextTrack();else{songUsed=true;songPlay()}
+    clearTimeout(songT);const t0=ti;
+    songT=setTimeout(()=>{songT=null;if(songOn&&!document.hidden&&!(song.currentTime>0)&&ti===t0)songFail()},5000);
+    return;
+  }
+  songOn=false;clearTimeout(songT);try{if(song)song.pause()}catch(e){}
+  synth(name==='rock'?'rockS':name);
 }
 function sfx(f0,f1,dur,type,peak,delay){
   if(FAST||!ac||ac.state!=='running')return;
@@ -329,6 +439,7 @@ function face(e){
     case 'brava':E=ey(60)+ey(80);B=br('M53 48 L66 53','M87 48 L74 53');M=`<path d="M64 80 L76 80" fill="none" stroke="#8a4a3a" stroke-width="2.2" stroke-linecap="round"/>`;break;
     case 'choque':E=`<circle cx="60" cy="63" r="4.2" fill="#fff" stroke="#2a1c15" stroke-width="1.4"/><circle cx="60" cy="63" r="1.9" fill="#2a1c15"/><circle cx="80" cy="63" r="4.2" fill="#fff" stroke="#2a1c15" stroke-width="1.4"/><circle cx="80" cy="63" r="1.9" fill="#2a1c15"/>`;B=br('M54 46 Q60 42 66 46','M74 46 Q80 42 86 46');M=`<ellipse cx="70" cy="80" rx="3" ry="4" fill="#6b2a2a"/>`;break;
     case 'paixao':E=heart(60)+heart(80);B=br('M54 50 Q60 46 66 49','M74 49 Q80 46 86 50');M=smile;break;
+    case 'canta':E=`<path d="M56 64 Q60 59 64 64 M76 64 Q80 59 84 64" ${LN}/>`;B=br('M54 49 Q60 45 66 48','M74 48 Q80 45 86 49');M=`<ellipse cx="70" cy="80" rx="4.5" ry="5.5" fill="#6b2a2a"/>`;break;
     default:E=ey(60)+ey(80);B=br('M54 50 Q60 47 66 50','M74 50 Q80 47 86 50');M=`<path d="M65 79 Q70 82.5 75 79" fill="none" stroke="#8a4a3a" stroke-width="2" stroke-linecap="round"/>`;
   }
   return `<g class="he">${E}</g>${B}${M}${X}`;
@@ -346,6 +457,10 @@ function arms(a,c,p){
     case 'cup':r=['M96 104 Q116 132 92 134',90,134];ex=`<path d="M80 118 h17 l-2 17 q-6.5 3 -13 0z" fill="#fff" stroke="${IK}" stroke-width="2"/><path d="M97 122 q6 1 4 7 q-1 3 -5 3" fill="none" stroke="${IK}" stroke-width="2"/><path d="M85 112 q-3 -4 0 -8 M91 112 q-3 -4 0 -8" stroke="#888" stroke-width="1.6" fill="none"/>`;break;
     case 'plate':l=['M44 104 Q40 134 56 138',56,138];r=['M96 104 Q100 134 84 138',84,138];ex=`<ellipse cx="70" cy="136" rx="25" ry="6.5" fill="#fff" stroke="${IK}" stroke-width="2"/><ellipse cx="61" cy="133" rx="8" ry="3.2" fill="#f6f0d8"/><ellipse cx="73" cy="133" rx="6" ry="3" fill="#5a3324"/><ellipse cx="82" cy="131.5" rx="4.5" ry="3" fill="#fff"/><circle cx="82" cy="131.5" r="1.9" fill="#f3b63f"/><path d="M52 132 q3 -4 6 0" stroke="#4f9b4a" stroke-width="2.4" fill="none"/>`;break;
     case 'phone':l=['M44 104 Q40 134 62 138',62,138];r=['M96 104 Q100 134 78 138',78,138];ex=`<rect x="62" y="119" width="16" height="25" rx="3" fill="${IK}"/><rect x="64" y="122" width="12" height="18" fill="#9fe3ff"/><path d="M67 128 l2 2 l4 -4" stroke="#e2553f" stroke-width="1.5" fill="none"/>`;break;
+    case 'stretch':l=['M44 104 Q28 80 38 38',38,34];r=['M96 104 Q112 80 102 38',102,34];break;
+    case 'spray':l=['M44 104 Q8 96 16 56',16,52];r=['M96 104 Q78 130 46 110',44,110];ex=`<rect x="33" y="96" width="9" height="19" rx="2" fill="#5fc4d9" stroke="${IK}" stroke-width="1.5" transform="rotate(-30 38 105)"/><g fill="#fff" opacity=".85"><circle cx="26" cy="94" r="6"/><circle cx="20" cy="102" r="5"/><circle cx="30" cy="86" r="4"/></g>`;break;
+    case 'tigela':l=['M44 104 Q40 134 56 138',56,138];r=['M96 104 Q100 134 84 138',84,138];ex=`<path d="M53 128 h34 q-2 15 -17 15 q-15 0 -17 -15z" fill="#e2553f" stroke="${IK}" stroke-width="2"/><path d="M58 128 q3 -5 6 0 q3 -5 6 0 q3 -5 6 0 q3 -5 6 0" stroke="#f3d36b" stroke-width="2" fill="none"/><path d="M64 120 q-3 -4 0 -8 M76 120 q-3 -4 0 -8" stroke="#999" stroke-width="1.6" fill="none"/>`;break;
+    case 'bolacha':r=['M96 104 Q116 132 92 134',90,134];ex=`<rect x="80" y="119" width="22" height="14" rx="2" fill="#f3b63f" stroke="${IK}" stroke-width="1.8"/><circle cx="91" cy="126" r="3.4" fill="#c98a3a"/>`;break;
     case 'wave':r=['M96 104 Q124 92 114 60',114,56];ex=`<path d="M124 50 q4 6 0 12 M130 45 q5 9 0 19" stroke="${IK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;break;
   }
   let s=limb(l[0],l[1],l[2],c,p)+limb(r[0],r[1],r[2],c,p)+ex;
@@ -383,9 +498,10 @@ function girl(o){
   if(pij){
     s+=`<rect x="51" y="190" width="13" height="52" rx="5" fill="${SK}"/><rect x="76" y="190" width="13" height="52" rx="5" fill="${SK}"/><path d="M45 170 L46 198 L69 198 L70 188 L71 198 L94 198 L95 170Z" fill="#8d76c8"/><ellipse cx="57" cy="245" rx="11" ry="5" fill="#f08aa6"/><ellipse cx="83" cy="245" rx="11" ry="5" fill="#f08aa6"/>`;
   }else{
-    s+=`<path d="M45 172 L48 242 L64 242 L69 186 L71 186 L76 242 L92 242 L95 172Z" fill="#26242c"/>`;
+    s+=o.sit?`<path d="M40 170 Q36 200 48 204 L50 226 L64 226 L66 204 Q70 200 74 204 L76 226 L90 226 L92 204 Q104 200 100 170Z" fill="#26242c"/><ellipse cx="57" cy="198" rx="12" ry="9" fill="#34313b"/><ellipse cx="83" cy="198" rx="12" ry="9" fill="#34313b"/><path d="M49 194 q8 -5 16 0 M75 194 q8 -5 16 0" stroke="#4a4652" stroke-width="1.5" fill="none"/><g transform="translate(0 -16)">`:`<path d="M45 172 L48 242 L64 242 L69 186 L71 186 L76 242 L92 242 L95 172Z" fill="#26242c"/><g>`;
     s+=o.shoes===false?`<ellipse cx="56" cy="245" rx="9" ry="4.5" fill="#e9e4dc"/><ellipse cx="84" cy="245" rx="9" ry="4.5" fill="#e9e4dc"/>`
       :`<path d="M44 240 h22 v6 q0 3 -3 3 h-19 q-3 0 -3 -3z M74 240 h22 v6 q0 3 -3 3 h-19 q-3 0 -3 -3z" fill="#222"/><path d="M44 246.5 h22 M74 246.5 h22" stroke="#eee" stroke-width="2"/>`;
+    s+='</g>';
   }
   s+=`<rect x="63" y="80" width="14" height="20" fill="${SK}"/>`;
   s+=`<path d="M42 100 Q70 90 98 100 L100 178 Q70 186 40 178Z" fill="${top}"/>`;
@@ -402,23 +518,25 @@ function girl(o){
   if(o.cat)h+=`<g class="k3"><ellipse cx="60" cy="63" rx="4" ry="4.6" fill="#9bd46b"/><ellipse cx="60" cy="63" rx="1.2" ry="3.8" fill="#1d1a14"/><ellipse cx="80" cy="63" rx="4" ry="4.6" fill="#9bd46b"/><ellipse cx="80" cy="63" rx="1.2" ry="3.8" fill="#1d1a14"/></g><g class="k2"><path d="M67 70 h6 l-3 3.4z" fill="#e98a94"/><path d="M52 74 L34 70 M52 78 L34 80 M88 74 L106 70 M88 78 L106 80" stroke="${HD}" stroke-width="1.2"/></g>`;
   h+=GLS(62);
   h+=`<path d="M44 64 C38 28 58 20 70 25 C82 20 102 28 96 64 C93 48 85 37 71 34 L70 30 L69 34 C55 37 47 48 44 64Z" fill="${HR}"/><path d="M70 25 L70 33" stroke="${HD}" stroke-width="1.2"/><path d="M60 29 C52 35 48 46 46 58 M80 29 C88 35 92 46 94 58" stroke="${HL}" stroke-width="1.4" fill="none"/>`;
+  if(o.fone)h+=`<path d="M43 62 Q42 18 70 18 Q98 18 97 62" stroke="#222" stroke-width="4.5" fill="none"/><rect x="36" y="52" width="11" height="18" rx="4" fill="#e2553f" stroke="#222" stroke-width="1.5"/><rect x="93" y="52" width="11" height="18" rx="4" fill="#e2553f" stroke="#222" stroke-width="1.5"/>`;
   if(exp==='sono')h+=`<path d="M64 26 Q58 10 68 16 Q70 6 77 18" stroke="${HR}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   if(o.cat)h+=`<g class="k1"><path d="M46 44 L48 12 L66 32Z" fill="${HR}"/><path d="M94 44 L92 12 L74 32Z" fill="${HR}"/><path d="M51 36 L52 20 L61 31Z" fill="#f2a2a8"/><path d="M89 36 L88 20 L79 31Z" fill="#f2a2a8"/></g>`;
   s+=arm==='sniff'?`<g transform="rotate(-16 70 92)">${h}</g>`:h;
   if(arm==='sniff')s+=`<g stroke="#7fb24a" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M18 112 q-6 -6 0 -12 q6 -6 0 -12"/><path d="M8 122 q-6 -6 0 -12 q6 -6 0 -12"/><path d="M28 124 q-5 -5 0 -10"/></g>`;
+  if(exp==='canta')s+=`<text x="104" y="40" font-size="16" fill="${IK}">♪</text><text x="116" y="24" font-size="12" fill="${IK}">♫</text>`;
   if(exp==='sono')s+=`<text x="102" y="34" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="${IK}">z</text><text x="113" y="20" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="11" fill="${IK}">z</text>`;
   if(!o.cat)return s;
   const sp=`<g class="sp s1">${star(30,40,9)}${star(118,30,7)}</g><g class="sp s2">${star(20,110,8)}${star(124,96,9)}</g><g class="sp s3">${star(36,20,7)}${star(110,140,8)}</g><g class="sp s4">${star(14,170,9)}${star(128,190,8)}</g><g class="sp s5">${star(70,8,10)}${star(20,220,8)}${star(126,230,9)}</g>`;
   return `<g class="hum">${s}</g>${catFig()}${sp}`;
 }
-function place(gx,p,s,base,cls){
-  s=s||.8;base=base||244;
-  return `<g id="who" class="${cls||''}" transform="translate(${(gx-70*s).toFixed(1)} ${(base-250*s).toFixed(1)}) scale(${s})">${girl(p)}</g>`;
+function tfWho(gx,p,s){
+  s=s||.8;let tx=gx-70*s,ty=244-250*s,r=0;
+  if(p.lie){s=.45;tx=14;ty=171;r=-90}else if(p.sit)ty=168-178*s;
+  return `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) rotate(${r}deg) scale(${s})`;
 }
-function bigode(x,y,sit){
-  const c='#8b8f98';
-  if(!sit)return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="21" ry="11" fill="${c}"/><circle cx="-15" cy="-4" r="9.5" fill="${c}"/><path d="M-22 -9 l1 -9 l6 6z M-13 -12 l3 -8 l3 7z" fill="${c}"/><path d="M-19 -4 q2 2 4 0 M-13 -4 q2 2 4 0" stroke="#333" stroke-width="1.2" fill="none"/><path d="M-21 1 q6 4 12 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-4 -9 q4 3 8 0 M5 -10 q4 3 8 0" stroke="#6b6f78" stroke-width="2"/><path d="M19 4 q10 6 -3 10" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/><text x="2" y="-16" font-size="9" font-family="IBM Plex Mono,monospace" fill="${IK}">zz</text></g>`;
-  return `<g transform="translate(${x} ${y})"><path d="M14 18 q16 -2 10 -18" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="8" rx="14" ry="16" fill="${c}"/><circle cx="0" cy="-12" r="11" fill="${c}"/><path d="M-10 -17 l1 -10 l7 6z M10 -17 l-1 -10 l-7 6z" fill="${c}"/><path d="M-7 -13 h5 M2 -13 h5" stroke="#d6e86a" stroke-width="3" stroke-linecap="round"/><path d="M-7 -13 h5 M2 -13 h5" stroke="#222" stroke-width="1" stroke-linecap="round"/><path d="M-7 -6 q7 4 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-5 0 v18 M5 0 v18" stroke="#6b6f78" stroke-width="2"/></g>`;
+const tfCar=cx=>`translate(${cx}px,128px)`;
+function place(gx,p,s,base,cls){
+  return `<g id="who" class="${cls||''}" style="transform:${tfWho(gx,p,s)}"><g class="bob">${girl(p)}</g></g>`;
 }
 function skyC(m){
   const h=m/60;
@@ -475,16 +593,15 @@ const SC={
     s+=`<g transform="translate(46 0) rotate(-3 222 68)"><rect x="196" y="28" width="52" height="76" fill="#1d1a22" stroke="#111" stroke-width="2"/><text x="222" y="40" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="Bricolage Grotesque,sans-serif">3 DIAS</text><path d="M227 44 L214 70 L223 70 L216 90 L235 62 L226 62 L232 44Z" fill="#f3b63f"/><text x="222" y="99" text-anchor="middle" font-size="7.6" font-weight="800" fill="#fff" font-family="Bricolage Grotesque,sans-serif">DE GRAÇA</text></g>`;
     s+=clock(158,44,15,c.min);
     s+=`<rect x="300" y="58" width="56" height="5" fill="#8a5d3b"/><path d="M306 58 h14 l-2 -13 h-10z" fill="#d06b4a"/><path d="M313 45 q-10 -12 -4 -20 M313 45 q8 -14 14 -14 M313 45 q0 -16 2 -22" stroke="#3f8f4f" stroke-width="3" fill="none"/><rect x="332" y="40" width="6" height="18" fill="#2f8f87"/><rect x="339" y="44" width="5" height="14" fill="#e2553f"/><rect x="345" y="38" width="7" height="20" fill="#f3b63f"/>`;
-    s+=`<circle cx="340" cy="84" r="3" fill="#555"/>`+(c.bagHook!==false?`<path d="M340 84 L328 112 M340 84 L352 112" stroke="#24375f" stroke-width="2.5" fill="none"/><path d="M324 110 h32 l-3 30 q-13 4 -26 0z" fill="#3e66a8" stroke="#24375f" stroke-width="2"/><path d="M325 110 q15 10 30 0" fill="#5580c4" stroke="#24375f" stroke-width="1.5"/>`:'');
+    s+=`<circle cx="200" cy="116" r="3" fill="#555"/>`+(c.bagHook!==false?`<g transform="translate(-140 32)"><path d="M340 84 L328 112 M340 84 L352 112" stroke="#24375f" stroke-width="2.5" fill="none"/><path d="M324 110 h32 l-3 30 q-13 4 -26 0z" fill="#3e66a8" stroke="#24375f" stroke-width="2"/><path d="M325 110 q15 10 30 0" fill="#5580c4" stroke="#24375f" stroke-width="1.5"/></g>`:'');
     s+=`<rect y="200" width="360" height="50" fill="#b88a5f"/><path d="M0 216 H360 M0 233 H360 M60 200 V216 M190 216 V233 M290 200 V216 M110 233 V250" stroke="#a37850" stroke-width="1.5"/>`;
     s+=`<path d="M226 200 V116" stroke="#333" stroke-width="3"/><path d="M214 116 h24 l-5 -17 h-14z" fill="#f3d58a" stroke="#333" stroke-width="1.5"/>`;
     s+=`<rect x="4" y="112" width="10" height="92" rx="3" fill="#5a3d30"/><rect x="6" y="152" width="122" height="50" rx="4" fill="#6b4a3a"/><rect x="10" y="140" width="114" height="26" rx="8" fill="#fbf7f0"/><rect x="14" y="131" width="34" height="16" rx="6" fill="#fff" stroke="#ddd"/><path d="M42 146 q20 -12 40 -2 q20 8 42 -4 v26 h-82z" fill="#2f8f87"/><path d="M60 150 q8 4 16 0 M96 152 q6 3 12 -1" stroke="#25736c" stroke-width="2" fill="none"/>`;
     s+=`<rect x="240" y="138" width="112" height="34" rx="10" fill="#c85a44"/><rect x="232" y="160" width="128" height="34" rx="9" fill="#e07a5f"/><rect x="236" y="194" width="8" height="10" fill="#4a3228"/><rect x="346" y="194" width="8" height="10" fill="#4a3228"/><rect x="250" y="144" width="26" height="20" rx="6" fill="#f3b63f" transform="rotate(-8 263 154)"/>`;
     s+=`<path d="M196 224 h18 v5 q0 3 -3 3 h-15z M214 228 h18 v5 q0 3 -3 3 h-15z" fill="#222"/><path d="M196 229.5 h18 M214 233.5 h18" stroke="#eee" stroke-width="1.6"/>`;
     s+=`<ellipse cx="170" cy="238" rx="72" ry="10" fill="#8d76c8" opacity=".5"/>`;
-    s+=c.cat==='sofa'?bigode(318,152,true):bigode(84,140,false);
     if(n)s+=`<rect width="360" height="250" fill="#1c1d4a" opacity=".3"/><circle cx="226" cy="110" r="62" fill="#ffd98a" opacity=".2"/>`;
-    return s+c.g;
+    return s+c.g+(c.lie?`<path d="M50 130 q34 -10 76 -2 v40 h-76z" fill="#2f8f87"/><path d="M62 142 q10 5 20 0 M96 144 q8 4 16 -1" stroke="#25736c" stroke-width="2" fill="none"/>`:'');
   },
   banheiro(c){
     const n=c.min>=1080;
@@ -498,7 +615,7 @@ const SC={
     s+=`<rect x="262" y="34" width="70" height="72" rx="12" fill="#dff3f6" stroke="#8aa3ab" stroke-width="3"/><path d="M276 50 l18 -10 M276 62 l28 -16" stroke="#fff" stroke-width="3" opacity=".8"/>`;
     s+=`<path d="M256 130 h84 q-4 22 -42 22 q-38 0 -42 -22z" fill="#fff" stroke="#8aa3ab" stroke-width="2"/><rect x="292" y="150" width="12" height="56" fill="#fff" stroke="#8aa3ab" stroke-width="1.5"/><path d="M298 130 v-12 h10" stroke="#9aa6ad" stroke-width="4" fill="none"/><rect x="320" y="114" width="10" height="16" rx="2" fill="#f3b63f"/><path d="M323 114 v-10 M327 114 l2 -9" stroke="#43b0d6" stroke-width="2"/>`;
     if(n)s+=`<rect width="360" height="250" fill="#1c1d4a" opacity=".28"/><circle cx="180" cy="0" r="80" fill="#fff3c4" opacity=".25"/>`;
-    return s+c.g;
+    return s+c.g+(c.shower?`<path d="M18 104 h104 v94 h-104z" fill="#f2b8c6" opacity=".97"/><path d="M30 104 v94 M52 104 q-2 46 2 94 M76 104 q-3 46 2 94 M100 104 v94" stroke="#e79fb2" stroke-width="2" fill="none"/><g fill="#fff" opacity=".75"><circle cx="40" cy="96" r="10"/><circle cx="58" cy="88" r="12"/><circle cx="96" cy="92" r="10"/></g>`:'');
   },
   carro(c){
     const v=c.min>=1000;
@@ -508,8 +625,7 @@ const SC={
     for(let i=0;i<14;i++)s+=`<rect x="${8+i*25}" y="${118+(i*13)%40}" width="5" height="6" fill="${wc}" opacity=".8"/>`;
     s+=`<rect y="160" width="360" height="13" fill="#c9c3b8"/><rect y="172" width="360" height="78" fill="#4a4b52"/><path d="M0 214 H360" stroke="#f3f0e6" stroke-width="3" stroke-dasharray="20 16"/>`;
     s+=`<path d="M332 160 V96" stroke="#333" stroke-width="4"/><rect x="323" y="70" width="18" height="34" rx="4" fill="#222"/><circle cx="332" cy="79" r="5" fill="${v?'#5a2020':'#ff4b3a'}"/><circle cx="332" cy="95" r="5" fill="${v?'#3ad46b':'#1f4a2a'}"/>`;
-    const cx=66,cy=128;
-    s+=`<g transform="translate(${cx} ${cy})">`;
+    s+=`<g id="car" style="transform:${tfCar(c.cx)}"><g class="bob">`;
     s+=`<path d="M34 46 L44 14 Q46 9 53 9 L138 9 Q147 9 153 14 L186 46Z" fill="#2b2f3a"/>`;
     s+=`<defs><clipPath id="cab"><path d="M34 46 L44 14 Q46 9 53 9 L138 9 Q147 9 153 14 L186 46Z"/></clipPath></defs><g clip-path="url(#cab)"><g transform="translate(${(146-70*.42).toFixed(1)} ${(28-60*.42).toFixed(1)}) scale(.42)">${girl(c.p)}</g></g>`;
     s+=`<path d="M170 30 q8 -6 12 2" stroke="#111" stroke-width="3" fill="none"/>`;
@@ -519,7 +635,7 @@ const SC={
     s+=`<path d="M30 59 H220" stroke="#d6dae0" stroke-width="2"/><path d="M110 46 V80 M156 46 L160 80" stroke="#c7cbd1" stroke-width="1.5"/><rect x="124" y="51" width="11" height="3.4" rx="1.6" fill="#a9afb8"/><rect x="80" y="51" width="11" height="3.4" rx="1.6" fill="#a9afb8"/>`;
     s+=`<path d="M211 53 l11 3 l-1 6 l-11 -2z" fill="#fff6c8" stroke="${IK}" stroke-width="1.2"/><rect x="24" y="50" width="6" height="11" rx="2" fill="#d9413a"/><path d="M178 40 l11 -2 l1 7 l-10 1z" fill="#f5f6f8" stroke="${IK}" stroke-width="1.5"/><path d="M26 76 H222" stroke="#c7cbd1" stroke-width="2"/>`;
     [64,182].forEach(x=>{s+=`<circle cx="${x}" cy="82" r="17" fill="${IK}"/><circle cx="${x}" cy="82" r="8.5" fill="#c9cdd3"/><circle cx="${x}" cy="82" r="3" fill="#888"/>`});
-    s+=`</g>`;
+    s+=`</g></g>`;
     if(v)s+=`<rect width="360" height="250" fill="#ff8a4a" opacity=".1"/>`;
     if(c.bub)s+=bubble(36,92,c.bub[0]);
     return s;
@@ -529,7 +645,7 @@ const SC={
     let s=`<rect width="360" height="250" fill="#e1e7e2"/>`+skyFill(12,14,336,48,c.min,'sesc')+'</g>';
     s+=`<rect x="12" y="14" width="336" height="48" fill="none" stroke="#fff" stroke-width="4"/>`;
     for(let i=1;i<6;i++)s+=`<path d="M${12+i*56} 14 V62" stroke="#fff" stroke-width="4"/>`;
-    s+=`<rect x="112" y="70" width="136" height="16" rx="3" fill="${IK}"/><text x="180" y="81.5" text-anchor="middle" font-size="8.4" font-weight="800" fill="#f6efe3" letter-spacing="1.2" font-family="Bricolage Grotesque,sans-serif">DEPARTAMENTO PESSOAL</text>`;
+    s+=`<rect x="112" y="70" width="136" height="16" rx="3" fill="${IK}"/><text x="180" y="81.5" text-anchor="middle" font-size="8.4" font-weight="800" fill="#f6efe3" letter-spacing="1.6" font-family="Bricolage Grotesque,sans-serif">ADMINISTRATIVO</text>`;
     s+=clock(318,102,12,c.min);
     s+=`<rect y="198" width="360" height="52" fill="#8f98a0"/><path d="M0 210 H360" stroke="#848d95" stroke-width="2"/>`;
     s+=`<rect x="6" y="150" width="76" height="50" fill="#c9a77f"/><rect x="4" y="146" width="80" height="7" fill="#8a6a48"/><rect x="14" y="116" width="15" height="30" rx="4" fill="#d24a3a"/><rect x="17" y="110" width="9" height="7" fill="#222"/><rect x="38" y="136" width="9" height="10" fill="#fff" stroke="#555"/><rect x="51" y="136" width="9" height="10" fill="#fff" stroke="#555"/><text x="44" y="176" text-anchor="middle" font-size="8" font-weight="800" fill="#6b4a2a" font-family="Bricolage Grotesque,sans-serif">COPA</text>`;
@@ -569,6 +685,10 @@ const TASK={
     txt:'Batidas de ponto que desafiam a física. Alguém bateu às 3 da manhã de um domingo.',
     o:[{l:'Ajustar tudo na mão, linha por linha',fx:{m:10,e:-10},p:{exp:'brava'},r:'Ajustado. Seus olhos ficaram quadriculados igual à planilha.'},
        {l:'E-mail geral: "favor justificar"',fx:{m:-5,e:5},p:{exp:'feliz'},r:'Chegaram 14 justificativas. Uma delas é uma figurinha de gato.'}]},
+  co:{tt:'Pedidos de compra · aprovação',h:['Solicitante','Item','Valor'],w:[28,46,26],rows:[['Estagiário','Cadeira gamer com LED','2.499,00'],['Josué P.','Café (400 kg)','18.000,00'],['Dr. Fagundes','Quadro "FOCO" em neon','890,00'],['Copa','Garrafa térmica nova (a velha chia)','79,00']],btn:['Aprovar','Reprovar','Cotar 3x'],
+    txt:'Pedidos de compra esperando a encarregada. Um deles é 400 kg de café. Outro é um quadro escrito FOCO, em neon.',
+    o:[{l:'Aprovar só a garrafa térmica (prioridade nacional)',fx:{m:10},p:{exp:'feliz'},r:'Aprovada. O escritório inteiro comemorou. A cadeira gamer vai ter que esperar.'},
+       {l:'Pedir três cotações de tudo',fx:{m:-5,e:-5},p:{exp:'brava'},r:'Três cotações de 400 kg de café. O fornecedor ligou perguntando se era pegadinha.'}]},
   fo:{tt:'Folha: competência 11/2026',h:['Colaborador','Evento','Valor'],w:[31,42,27],rows:[['Josué Pimenta','Horas extras (812h)','9.999,99'],['Dr. Fagundes','Vale-sachê','0,50'],['Marlene','Insalubridade (copa)','12,00'],['Clébio Ramos','Desc. planilha','-3,00']],btn:['Processar','Conferir','Chorar'],
     txt:'Folha do mês pronta para rodar. O Josué fez 812 horas extras. Em 30 dias.',
     o:[{l:'Rodar a folha e torcer',fx:{m:5,e:-5},p:{exp:'choque'},r:'ERRO 0xMIAU: "gato no teclado". Reprocessado. Deu certo. Ninguém precisa saber.'},
@@ -578,21 +698,78 @@ function tbl(t){
   return `<h4>${t.tt}</h4><table class="g"><colgroup>${t.w.map(w=>`<col style="width:${w}%">`).join('')}</colgroup><tr>${t.h.map(h=>`<th>${h}</th>`).join('')}</tr>${t.rows.map(r=>`<tr>${r.map((c,i)=>`<td${i===r.length-1&&t===TASK.po?' class="x"':''}>${c}</td>`).join('')}</tr>`).join('')}</table><div class="acts">${t.btn.map(b=>`<span class="wbtn">${b}</span>`).join('')}</div>`;
 }
 function mwin(active,body,extra){
-  const it=[['pa','Painel'],['po','Ponto'],['fo','Folha'],['at','Atestados'],['fe','Férias'],['re','Reuniões']];
-  return `<div class="win"><div class="tb"><span>🐾 MIAU · Depto. Pessoal</span><span>_ □ ×</span></div><div class="mb"><span>Arquivo</span><span>Pessoal</span><span>Relatórios</span><span>Ajuda</span></div><div class="wb"><div class="tree"><div><b>▾ Depto. Pessoal</b></div>${it.map(([k,n])=>`<div class="${k===active?'on':k==='fe'?'off':''}">${k==='fe'?'⊘':'·'} ${n}</div>`).join('')}<div class="off" style="margin-top:6px">▸ Financeiro</div><div class="off">▸ Compras</div><div class="off">▸ Sachês</div></div><div class="ct">${body}</div></div><div class="sb">dp.chefa · Matriz · servidor CAIXA-DE-AREIA-01 · v9.2 (build 7 vidas)</div>${extra||''}</div>`;
+  const it=[['pa','Painel'],['co','Compras'],['re','Reuniões'],['dp','▾ D. Pessoal'],['po','Ponto'],['fo','Folha'],['at','Atestados'],['fe','Férias']];
+  return `<div class="win"><div class="tb"><span>🐾 MIAU · Administrativo</span><span>_ □ ×</span></div><div class="mb"><span>Arquivo</span><span>Pessoal</span><span>Relatórios</span><span>Ajuda</span></div><div class="wb"><div class="tree"><div><b>▾ Adm.</b></div>${it.map(([k,n])=>k==='dp'?`<div style="margin-top:3px"><b>${n}</b></div>`:`<div class="${k===active?'on':k==='fe'?'off':''}">${k==='fe'?'⊘':'·'} ${n}</div>`).join('')}<div class="off" style="margin-top:5px">▸ Financeiro</div><div class="off">▸ Sachês</div></div><div class="ct">${body}</div></div><div class="sb">adm.encarregada · servidor CAIXA-DE-AREIA · v9.2 (build 7 vidas)</div>${extra||''}</div>`;
+}
+function gus(){
+  const sk='#b9835e',sk2='#a8714d',hr='#1d1512',au='#c9a64a';
+  return `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb1dd"/><stop offset="1" stop-color="#e8c7d6"/></linearGradient><linearGradient id="gle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a323c"/><stop offset="1" stop-color="#6c7a86"/></linearGradient></defs>
+<rect width="120" height="70" fill="url(#gsk)"/><path d="M-4 30 q8 -14 22 -8 q6 -12 20 -4 q12 -2 12 8 q-20 8 -54 4z" fill="#f3c6cf"/>
+<path d="M0 66 l6 -10 l8 10z M22 66 l10 -12 l10 12z M74 66 l12 -12 l12 12z M100 66 l10 -10 l10 10z" fill="#7a5a3a"/><path d="M48 66 q2 -22 10 -26 q-4 -6 6 -6 q10 0 6 8 q10 4 10 24z M92 66 q2 -18 12 -22 q8 2 16 10 v12z" fill="#3c5a3a"/><rect x="104" y="44" width="2" height="22" fill="#ddd"/><circle cx="105" cy="44" r="3" fill="#fffbe0"/>
+<rect y="64" width="120" height="32" fill="#4f8fae"/><path d="M4 72 h18 M30 78 h22 M70 74 h16 M92 80 h20 M10 86 h14" stroke="#cfe7f2" stroke-width="1.4" opacity=".8"/>
+<path d="M14 100 Q20 78 60 76 Q100 78 106 100Z" fill="${sk2}"/><rect x="52" y="70" width="16" height="12" fill="${sk2}"/>
+<ellipse cx="42.5" cy="58" rx="3.5" ry="5" fill="${sk}"/><ellipse cx="77.5" cy="58" rx="3.5" ry="5" fill="${sk}"/>
+<ellipse cx="60" cy="56" rx="18" ry="21" fill="${sk}"/>
+<path d="M42 52 Q40 31 60 30 Q80 31 78 52 Q76 41 60 39 Q46 40 42 52Z" fill="${hr}"/><path d="M48 36 q3 -3 6 0 q3 -3 6 0 q3 -3 6 0 q3 -3 6 0" stroke="${hr}" stroke-width="2.4" fill="none"/>
+<path d="M46.5 46.5 q6 -3 11 0 M62.5 46.5 q6 -3 11 0" stroke="${hr}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path d="M44.5 50 h13 q1 10 -6.5 10.5 q-7.5 -0.5 -6.5 -10.5z M62.5 50 h13 q1 10 -6.5 10.5 q-7.5 -0.5 -6.5 -10.5z" fill="url(#gle)" stroke="${au}" stroke-width="1.1"/><path d="M57.5 51 q2.5 -2 5 0 M44.5 50 l-2 -1 M75.5 50 l2 -1" stroke="${au}" stroke-width="1.1" fill="none"/><path d="M47 52 l3 3 M65 52 l3 3" stroke="#fff" stroke-width="1" opacity=".6"/>
+<path d="M60 58 q2.5 5 -1 7" stroke="#8a5a3c" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M54.5 69 q5.5 2.5 11 0" stroke="#6b3a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<rect y="96" width="120" height="24" fill="#d9c3a0"/><path d="M0 96 h120" stroke="#c4ab84" stroke-width="2"/>
+<path d="M6 104 Q30 90 66 93 Q80 95 84 100 L82 108 Q48 106 6 112Z" fill="${sk}"/><path d="M114 104 Q90 92 58 97 L56 106 Q90 104 114 112Z" fill="${sk2}"/><path d="M30 95 q2 6 0 12" stroke="#e2c26a" stroke-width="2.2" fill="none"/>
+<path d="M88 96 h15 l-1.6 17 h-11.8z" fill="rgba(255,255,255,.45)" stroke="#fff" stroke-width="1"/><path d="M88.7 102.5 h13.6 l-1 10.5 h-11.6z" fill="#b3261e"/><path d="M90 102 q5.5 -6 11 0z" fill="#f39c3a"/>
+<g fill="#fff" opacity=".85"><circle cx="40" cy="100" r=".9"/><circle cx="72" cy="98" r=".8"/><circle cx="24" cy="106" r=".8"/></g></svg>`;
+}
+function gus2(){
+  const sk='#b9835e',hr='#1d1512';
+  return `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#8fc3e0"/><rect width="120" height="26" fill="#cfcac2"/>
+<g fill="#a9d4ec">${[0,1,2,3].map(r=>[0,1,2,3,4,5].map(c=>`<rect x="${c*22-4+(r%2)*10}" y="${30+r*22}" width="17" height="14" rx="6"/>`).join('')).join('')}</g>
+<path d="M0 60 q6 -26 16 -26 q12 2 12 26z" fill="#e9dccb"/><circle cx="14" cy="28" r="8" fill="#5a3d2c"/><path d="M92 50 q4 -20 14 -20 q10 0 12 20z" fill="#5d7b6a"/><circle cx="104" cy="24" r="7" fill="#d9a47e"/>
+<path d="M8 120 Q12 92 62 86 Q112 92 116 120Z" fill="#d1322b"/><path d="M20 104 L38 91 M24 110 L42 96 M28 116 L46 101 M104 104 L86 91 M100 110 L82 96 M96 116 L78 101" stroke="#1a1a1a" stroke-width="2.4"/>
+<rect x="53" y="74" width="18" height="16" fill="${sk}"/><path d="M48 88 Q62 99 76 88" stroke="#fff" stroke-width="3" fill="none"/><path d="M50 90 L58 120 M74 90 L66 120" stroke="#3a1a1a" stroke-width="2.2"/>
+<ellipse cx="39.5" cy="58" rx="4" ry="6" fill="${sk}"/><ellipse cx="84.5" cy="58" rx="4" ry="6" fill="${sk}"/><ellipse cx="62" cy="56" rx="22" ry="26" fill="${sk}"/>
+<path d="M40 50 Q38 23 62 21 Q86 23 84 50 Q82 35 62 32 Q44 34 40 50Z" fill="${hr}"/>
+<path d="M46 47 q7 -4 13 0 M65 47 q7 -4 13 0" stroke="${hr}" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="53" cy="55" rx="3.4" ry="2.4" fill="#fff"/><ellipse cx="71" cy="55" rx="3.4" ry="2.4" fill="#fff"/><circle cx="53.5" cy="55" r="1.8" fill="#2a1a12"/><circle cx="71.5" cy="55" r="1.8" fill="#2a1a12"/>
+<path d="M62 57 q3 7 -1.5 9.5" stroke="#8a5a3c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M55 71 q7 3 14 0" stroke="#6b3a2a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+}
+function gus3(){
+  return `<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gpd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a46b"/><stop offset="1" stop-color="#f3d6a0"/></linearGradient></defs><rect width="120" height="76" fill="url(#gpd)"/><circle cx="60" cy="64" r="16" fill="#ffe08a"/><rect y="72" width="120" height="48" fill="#4f7f9e"/><path d="M20 82 h30 M60 90 h40 M30 100 h24" stroke="#ffe08a" stroke-width="2" opacity=".7"/><path d="M0 76 q10 -16 20 -4 q8 -18 20 -2 v6 h-40z M84 76 q8 -20 18 -8 q8 -10 18 0 v8 h-36z" fill="#2f4030"/></svg>`;
+}
+const SV=(b)=>`<svg viewBox="0 0 120 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">${b}</svg>`;
+function gusAv(){const sk='#b9835e',hr='#1d1512',au='#c9a64a';return SV(`<rect width="120" height="120" fill="#b9c0c8"/><path d="M0 18 q14 -10 30 -2 q16 -10 32 0 q18 -8 30 0 q14 -6 28 2 v10 h-120z" fill="#d9dde2"/><path d="M0 40 l12 -6 l14 4 l16 -8 l18 6 l16 -5 l20 7 l24 -4 v10 h-120z" fill="#5d6e88"/><rect y="44" width="120" height="14" fill="#8fa3b3"/><path d="M0 58 q30 -6 60 -2 q30 -4 60 0 v18 h-120z" fill="#b7b0a2"/><g fill="#e8e3d8">${[4,12,20,30,40,84,94,104,112].map((x,k)=>`<rect x="${x}" y="${57+(k%3)*3}" width="5" height="4"/>`).join('')}</g><path d="M0 74 q20 -6 40 0 v46 h-40z M88 76 q16 -6 32 -2 v46 h-32z" fill="#4f6a3e"/><rect x="0" y="86" width="40" height="6" fill="#bdb6a8"/><path d="M90 120 q2 -26 16 -28 q14 2 14 28z" fill="#d23a48"/><circle cx="104" cy="82" r="8" fill="#3a2a22"/>
+<path d="M14 120 Q18 92 60 88 Q102 92 106 120Z" fill="#a9c6e6"/><path d="M48 88 l12 10 l12 -10 l-4 -4 h-16z" fill="#c5daf0"/><path d="M60 98 v14" stroke="#7f9cbd" stroke-width="1.4"/><path d="M50 90 l10 8 l10 -8" stroke="#3e5470" stroke-width="1.6" fill="none"/><rect x="52" y="74" width="16" height="14" fill="${sk}"/>
+<ellipse cx="41.5" cy="57" rx="3.5" ry="5" fill="${sk}"/><ellipse cx="78.5" cy="57" rx="3.5" ry="5" fill="${sk}"/><ellipse cx="60" cy="56" rx="18" ry="21" fill="${sk}"/><path d="M42 52 Q40 31 60 30 Q80 31 78 52 Q76 41 60 39 Q46 40 42 52Z" fill="${hr}"/>
+<path d="M44 50 h13 q1 10 -6.5 10.5 q-7.5 -.5 -6.5 -10.5z M63 50 h13 q1 10 -6.5 10.5 q-7.5 -.5 -6.5 -10.5z" fill="#2a323c" stroke="${au}" stroke-width="1.1"/><path d="M57 51 q3 -2 6 0" stroke="${au}" stroke-width="1.1" fill="none"/><path d="M60 58 q2.5 5 -1 7" stroke="#8a5a3c" stroke-width="1.4" fill="none"/><path d="M55 69 q5 2 10 0" stroke="#6b3a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>`)}
+function tPal(){return SV(`<rect width="120" height="120" fill="#5a3a26"/><path d="M0 0 h120 v18 h-120z" fill="#3a2a20"/><rect x="34" y="4" width="18" height="3" fill="#fff8d0"/><rect x="74" y="4" width="18" height="3" fill="#fff8d0"/><rect x="28" y="24" width="60" height="40" fill="#e9edf0"/>${[0,1,2,3,4,5].map(i=>`<path d="M32 ${30+i*5} h52" stroke="#9fb3c8" stroke-width="1.4"/>`).join('')}<rect x="6" y="30" width="16" height="22" fill="#f4f4f4"/><circle cx="62" cy="62" r="5" fill="#b9835e"/><path d="M55 70 h14 l2 26 h-18z" fill="#cfe0ee"/><path d="M56 96 h5 v18 h-5z M63 96 h5 v18 h-5z" fill="#2b3340"/><rect x="74" y="74" width="14" height="22" fill="#7a5a3e"/><g fill="#222">${[0,1,2,3].map(i=>`<rect x="${4+i*28}" y="100" width="22" height="20" rx="4"/>`).join('')}</g>`)}
+function tBsb(){return SV(`<rect width="120" height="120" fill="#2d6fd0"/><path d="M0 70 q20 -6 40 -2 q30 4 80 -4 v56 h-120z" fill="#e9eef3"/><path d="M8 34 q14 -8 26 0 q10 -6 20 2" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/><rect x="58" y="28" width="9" height="56" fill="#dfe6ee"/><rect x="69" y="28" width="9" height="56" fill="#cfd8e2"/><path d="M58 50 h20" stroke="#9fb0c0" stroke-width="2"/><path d="M14 92 q22 14 44 0z" fill="#dfe6ee"/><path d="M84 84 q18 -12 36 0z" fill="#cfd8e2"/><rect y="96" width="120" height="24" fill="#8a96a3"/><path d="M0 108 h120" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>`)}
+function tMaq(){return SV(`<rect width="120" height="120" fill="#a9cce8"/><path d="M0 22 q20 -12 40 -2 q20 -14 40 0 q20 -10 40 2 v14 h-120z" fill="#fff"/><path d="M0 50 q20 -16 46 -6 q24 -14 74 0 v20 h-120z" fill="#4f7a3a"/><rect y="62" width="120" height="58" fill="#6e8f4a"/><path d="M30 60 h34 l10 18 v20 h-48z" fill="#f2f2f2" stroke="#333" stroke-width="2"/><rect x="36" y="64" width="20" height="16" fill="#2b2f3a"/><path d="M64 70 l26 10 l10 18 l-10 4 l-8 -14 l-18 -6z" fill="#555"/><path d="M90 96 h22 v8 h-26z" fill="#444"/><rect x="28" y="94" width="50" height="12" rx="6" fill="#222"/><path d="M30 86 h40" stroke="#d9413a" stroke-width="3"/>`)}
+function tRio(){return SV(`<rect width="120" height="120" fill="#7fb6e6"/><path d="M0 46 q10 -10 20 -2 q8 -12 20 -2 q12 -10 24 0 q10 -8 20 0 q12 -10 36 2 v14 h-120z" fill="#3f6a34"/><rect y="56" width="120" height="64" fill="#9b8a5e"/><path d="M0 70 h120 M0 86 h120" stroke="#b6a77a" stroke-width="2"/><path d="M60 64 h50" stroke="#e8d23a" stroke-width="3" stroke-dasharray="6 4"/><circle cx="74" cy="66" r="2.6" fill="#b9835e"/>`)}
+function tRod(){return SV(`<rect width="120" height="120" fill="#bfe3f5"/><path d="M0 60 h120 v60 h-120z" fill="#8fb36a"/><path d="M46 60 h28 l40 60 h-108z" fill="#4a4b52"/><path d="M60 62 v8 M60 76 v10 M60 92 v12 M60 110 v10" stroke="#f3f0e6" stroke-width="2.4"/><path d="M48 60 l-34 60 M72 60 l34 60" stroke="#f3d36b" stroke-width="2"/><circle cx="94" cy="24" r="10" fill="#fff1a8"/>`)}
+function cel(b,ph){
+  const st=b.cs,top=`<div class="nt"><span>13:0${({lock:0,busca:2,perfil:3,foto:5})[st]}</span><span>▮▮▮ 87%</span></div>`;
+  let sc='';
+  if(st==='lock')sc=`<div class="lock"><div class="bigt">13:00</div><div style="font-size:11px">quinta-feira</div><div class="notif"><b>Fotogram</b> · você tem 3 curtidas novas</div><div class="notif"><b>MIAU</b> · 14 pendências (podem esperar)</div><div class="notif"><b>Josué</b> · "viu meu atestado??"</div></div>`;
+  if(st==='busca')sc=top+`<div class="app"><span class="fg">Fotogram</span><span>♡ ✉</span></div><div class="srch">🔍 <b>gustavo</b></div><div class="res"><div class="ava">${gusAv()}</div><div><b>rrodrigues_gustavo_</b><small>Gustavo · seguido por você (claro)</small></div></div><div class="res"><div class="ava" style="background:#ccc;border-color:#ccc"></div><div>Gustavo da padaria<small>pão quentinho às 6h</small></div></div><div class="res"><div class="ava" style="background:#ddd;border-color:#ddd"></div><div>Gustavo (outro)<small>não é esse</small></div></div>`;
+  if(st==='perfil'){const end=ph!=='choose';
+    const tiles=[gus2(),tPal(),gus(),tBsb(),tMaq(),tRio(),tRod()];
+    sc=top+`<div class="app"><span>‹</span><b style="font-size:11px">rrodrigues_gustavo_</b><span>⋯</span></div><div class="vp"><div class="scrl${end?' fim':''}"><div class="pf"><div class="top"><div class="avw"><div class="nota">Primeira nota da s…</div><div class="ava lg">${gusAv()}</div></div><div class="stt"><div><b>7</b>posts</div><div><b>802</b>seguidores</div><div><b>869</b>seguindo</div></div></div><div class="rest">🌙 Modo de descanso ativado</div><div class="bio">Engenharia Civil 👷📚<br>GO | PA<br>Visite 👇<br><span style="color:#4f6fe0">@rodoviapordentro</span> 🛣️</div><div class="btns"><div class="flw">Seguindo ✓</div><div class="flw">Mensagem</div></div><div class="hl"><span>📷</span><span>⚙️</span><span>🌳</span></div></div><div class="grid">${tiles.map(x=>`<div>${x}</div>`).join('')}</div></div>${end?'':'<div class="dedo">👆</div>'}</div>`;}
+  if(st==='foto'){const lk=ph!=='choose';
+    sc=top+`<div class="app"><span class="fg">Fotogram</span><span>♡ ✉</span></div><div class="post"><div class="hd"><div class="ava sm">${gusAv()}</div>rrodrigues_gustavo_</div><div class="pic">${gus()}${lk?'<div class="bh">❤</div>':''}</div><div class="acts2"><span style="color:${lk?'#e2553f':'#111'}">${lk?'♥':'♡'}</span> 💬 ↗</div><div class="cap"><b>${lk?'curtido por você e mais 3':'curtido por 3 pessoas'}</b><br><b>rrodrigues_gustavo_</b> a vida pede pausa, o coração agradece 🎯</div></div>`;}
+  return `<div class="cel"><div class="ph${st==='lock'?'':' dk'}">${sc}</div></div>`;
 }
 function miau(b,ph){
   const id=b.pc;
+  if(id==='cel')return cel(b,ph);
   if(id==='login'){
     const r=ph!=='choose';
     return `<div class="win"><div class="tb"><span>🐾 MIAU</span><span>_ □ ×</span></div><div class="login"><div class="logo">MIAU<small>Módulo Integrado de Administração Unificada</small></div>
 <div class="fld"><span>Empresa</span><span class="in">01 · Arranhadores Reunidos Ltda.</span></div>
 <div class="fld"><span>Filial</span><span class="in">Matriz · Bloco Caixa de Areia</span></div>
-<div class="fld"><span>Usuário</span><span class="in">dp.chefa</span></div>
+<div class="fld"><span>Usuário</span><span class="in">adm.encarregada</span></div>
 <div class="fld"><span>Senha</span><span class="in">••••••••</span></div>
 ${r?`<div class="fld" style="display:block"><div class="hint">Carregando… consultando o servidor da sala do café (3ª tentativa)</div><div class="prog"><i style="width:82%"></i></div></div>`:`<span class="wbtn" style="margin-top:4px">Entrar</span><div class="hint">Dica de senha: comida favorita do chefe 🐟</div>`}</div></div>`;
   }
-  if(id==='menu')return mwin('pa',`<h4>Painel · bom dia!</h4><div class="kpi"><div><b>4</b>atestados</div><div><b>3</b>pontos esquisitos</div><div><b>1</b>folha p/ rodar</div><div><b>0</b>cafés servidos (registrado)</div></div><p style="margin:6px 0 0;font-size:9.5px">Aviso: o sistema sai do ar às 12h para a soneca do servidor.</p>`);
+  if(id==='menu')return mwin('pa',`<h4>Painel · bom dia, encarregada!</h4><div class="kpi"><div><b>4</b>atestados</div><div><b>3</b>pontos esquisitos</div><div><b>1</b>folha p/ rodar</div><div><b>2</b>pedidos de compra absurdos</div></div><p style="margin:6px 0 0;font-size:9.5px">Aviso: o sistema sai do ar às 12h para a soneca do servidor.</p>`);
   const t=TASK[S.task||'at'];
   if(id==='task'){
     let body=tbl(t);
@@ -609,74 +786,90 @@ ${r?`<div class="fld" style="display:block"><div class="hint">Carregando… cons
 }
 /* ===== roteiro do dia ===== */
 const B=[
- {id:'acorda',sc:'casa',lb:'Quarto',t:370,tr:'acordando (ou quase)',gx:162,cat:'bed',p:{out:'pij',exp:'sono'},on:()=>SFX.alarm(),
+ {id:'acorda',sc:'casa',lb:'Quarto',t:370,tr:'acordando (ou quase)',mus:'manha',gx:162,p:{out:'pij',exp:'sono'},on:()=>SFX.alarm(),
   txt:'O despertador toca pela terceira vez. O corpo até levanta. A alma ficou na cama.',
-  o:[{l:'Levantar de uma vez',fx:{e:-5,m:5},p:{exp:'brava'},r:'Levantou. Contra a vontade de todos os órgãos do corpo.'},
-     {l:'Só mais 5 minutinhos',fx:{e:15},set:{atraso:1},p:{exp:'feliz'},r:'Os 5 minutinhos viraram 22. O Sr. Bigode, o gato, julgou tudo em silêncio.'}]},
- {id:'escova',sc:'banheiro',lb:'Banheiro',t:385,gx:186,p:{out:'pij',exp:'sono',arm:'brush'},
+  o:[{l:'Levantar de uma vez',fx:{e:-5,m:5},gx:170,p:{exp:'brava',arm:'stretch'},r:'Levantou e se espreguiçou. Contra a vontade de todos os órgãos do corpo.'},
+     {l:'Só mais 5 minutinhos',fx:{e:15},set:{atraso:1},p:{exp:'sono',lie:1},r:'Voltou pra cama, puxou a coberta e apagou. Os 5 minutinhos viraram 22.'}]},
+ {id:'escova',sc:'banheiro',lb:'Banheiro',t:385,mus:'manha',gx:190,from:{gx:420},p:{out:'pij',exp:'sono',arm:'brush'},
   txt:'Pia, espelho, escova. A cara no espelho ainda está carregando: 12%.',
-  o:[{l:'Escovar caprichado',fx:{f:10,e:5},p:{exp:'feliz',arm:'brush'},r:'Dente brilhando. Primeira vitória do dia, antes das sete.'},
-     {l:'Bochechar e fingir que escovou',fx:{f:-5},p:{exp:'neutra',arm:'down'},r:'O espelho viu tudo. O espelho sempre vê.'}]},
- {id:'chuveiro',sc:'banheiro',lb:'Banheiro',t:392,gx:186,p:{out:'pij',exp:'triste'},
+  o:[{l:'Escovar caprichado',fx:{f:10,e:5},gx:292,p:{exp:'feliz',arm:'brush'},r:'Foi até a pia e escovou com vontade. Primeira vitória do dia, antes das sete.'},
+     {l:'Bochechar e fingir que escovou',fx:{f:-5},gx:292,p:{exp:'neutra'},r:'Bochechou na pia e pronto. O espelho viu tudo. O espelho sempre vê.'}]},
+ {id:'chuveiro',sc:'banheiro',lb:'Banheiro',t:392,mus:'manha',gx:170,p:{out:'pij',exp:'triste'},
   txt:'Aí está ele: o chuveiro. Ele olha pra você, você olha pra ele. Ninguém tem coragem.',
-  o:[{l:'Cheirar o sovaco, por via das dúvidas',p:{exp:'careta',arm:'sniff'},r:'… Ok. Isso foi uma agressão. Cheiro de "semana passada".'}]},
- {id:'banho',sc:'banheiro',lb:'Banheiro',t:395,gx:186,p:{out:'pij',exp:'brava'},
+  o:[{l:'Cheirar o sovaco, por via das dúvidas',gx:176,p:{exp:'careta',arm:'sniff'},r:'… Ok. Isso foi uma agressão. Cheiro de "semana passada".'}]},
+ {id:'banho',sc:'banheiro',lb:'Banheiro',t:395,mus:'manha',gx:176,p:{out:'pij',exp:'brava'},
   txt:'Não tem jeito.',
-  o:[{l:'Tomar banho (com coragem)',fx:{f:40,e:15},set:{bm:1},water:1,sfx:'agua',p:{exp:'feliz'},r:'Água quente e solo de guitarra imaginário no chuveiro. Saiu outra pessoa. Uma pessoa cheirosa.'},
-     {l:'Desodorante por cima e fé',fx:{f:-10,m:-5},set:{bm:0},p:{exp:'choque'},r:'Três camadas de desodorante e uma de perfume. A ciência não aprova, mas o horário sim.'}]},
- {id:'ida',sc:'carro',lb:'Polo branco',t:440,tr:'a caminho',p:{out:'trab',exp:'neutra',bag:1},
-  txt:'Bolsa azul no ombro, chave na mão, e lá vai o Polo branco. Trânsito parado já na primeira esquina.',
-  o:[{l:'Rock no talo e cantar junto',fx:{e:10,m:5},p:{exp:'feliz'},bub:()=>['🎸 *solo no volante*'],r:'O motorista do carro ao lado viu o solo de guitarra no volante. Aprovou com a cabeça.'},
-     {l:'Podcast de produtividade',fx:{e:-10},p:{exp:'sono'},bub:()=>['…acorde às 4h…'],r:'Em 4 minutos o podcast mandou acordar às 4h. Você quase cochilou no semáforo.'}]},
- {id:'chega',sc:'escritorio',lb:'Escritório',t:480,tr:'chegando no escritório',gx:212,p:{out:'trab',exp:'neutra',bag:1},
+  o:[{l:'Tomar banho (com coragem)',fx:{f:40,e:15},set:{bm:1},gx:72,water:1,shower:1,sfx:'agua',p:{exp:'canta'},r:'Entrou no chuveiro: água quente e uma cantoria baixinha, meio desafinada. Saiu outra pessoa. Uma pessoa cheirosa.'},
+     {l:'Desodorante por cima e fé',fx:{f:-10,m:-5},set:{bm:0},gx:236,p:{exp:'choque',arm:'spray'},r:'Correu pro desodorante: três camadas e uma de perfume. A ciência não aprova, mas o horário sim.'}]},
+ {id:'ida',sc:'carro',lb:'Polo branco',t:440,tr:'a caminho',mus:'rock',cx:66,from:{cx:-240},p:{out:'trab',exp:'neutra',bag:1},
+  txt:'Bolsa azul no banco, chave na mão, e lá vai o Polo branco. Trânsito parado já na primeira esquina.',
+  o:[{l:'Playlist favorita e cantar junto',fx:{e:10,m:5},cx:96,p:{exp:'canta'},bub:()=>['🎶 *cantando junto*'],r:'Cantou o caminho inteiro: baixinho no começo, com vontade no refrão. O motorista do lado viu e sorriu.'},
+     {l:'Podcast de produtividade',fx:{e:-10},cx:74,mus:'nada',p:{exp:'sono'},bub:()=>['…acorde às 4h…'],r:'O carro andou meio metro. Em 4 minutos o podcast mandou acordar às 4h. Você quase cochilou no semáforo.'}]},
+ {id:'chega',sc:'escritorio',lb:'Escritório',t:480,tr:'chegando no escritório',mus:'bossa',gx:250,from:{gx:420},p:{out:'trab',exp:'neutra',bag:1},
   txt:()=>S.atraso?'Chegou 22 minutos atrasada. Ninguém viu. (Todo mundo viu.)':'Chegou no horário. O escritório inteiro ainda está com cara de travesseiro.',
-  o:[{l:'Bom dia pra todo mundo!',fx:{m:15,e:-5},set:{bd:1},p:{exp:'feliz',arm:'wave',bag:1},bub:()=>S.f<35?['bom dia… (de longe)','*abre a janela*']:['Bom diaaa!','Bom dia, flor!'],
-     r:()=>S.f<35?'Todo mundo respondeu o bom dia. De longe. Bem de longe. Alguém abriu a janela.':'Bom dia geral! Até a Rosângela tirou o fone pra responder. Isso nunca tinha acontecido.'},
-     {l:'Passar direto, de fone',fx:{m:-10,e:5},set:{bd:0},p:{exp:'brava'},bub:()=>['…','ué, nem oi?'],r:'Modo invisível ativado. O fone nem estava tocando nada, mas funcionou.'}]},
- {id:'cafe',sc:'escritorio',lb:'Copa',t:490,gx:64,p:{out:'trab',exp:'sono',bag:1},
+  o:[{l:'Bom dia pra todo mundo!',fx:{m:15,e:-5},set:{bd:1},gx:200,p:{exp:'feliz',arm:'wave',bag:1},bub:()=>S.f<35?['bom dia… (de longe)','*abre a janela*']:['Bom diaaa!','Bom dia, flor!'],
+     r:()=>S.f<35?'Parou no meio da sala e deu bom dia. Todo mundo respondeu. De longe. Bem de longe. Alguém abriu a janela.':'Parou no meio da sala e deu bom dia geral. Até a Rosângela tirou o fone pra responder. Isso nunca tinha acontecido.'},
+     {l:'Passar direto, ainda acordando',fx:{m:-10,e:5},set:{bd:0},gx:236,p:{exp:'sono',bag:1},bub:()=>['…','ué, nem oi?'],r:'Passou direto, com cara de quem ainda está carregando. Ninguém levou a mal: antes do café, o sistema dela ainda não iniciou.'}]},
+ {id:'cafe',sc:'escritorio',lb:'Copa',t:490,mus:'bossa',gx:64,p:{out:'trab',exp:'sono',bag:1},
   txt:'Na copa, a garrafa térmica faz aquele barulho de quem ainda tem café. Promessa ou armadilha?',
-  o:[{l:'Café preto, sem açúcar',fx:{e:20},set:{cafe:1},p:{exp:'feliz',arm:'cup'},r:'Os olhos abriram 30% a mais. Os óculos até embaçaram de emoção.'},
-     {l:'Não, obrigada',fx:{e:-5},set:{cafe:0},p:{exp:'neutra'},r:'Recusar café às 8h num escritório. Coragem ou caos? Ninguém sabe.'}]},
- {id:'login',pc:'login',lb:'Computador',t:510,tr:'hora de trabalhar',p:{out:'trab',exp:'neutra'},
+  o:[{l:'Café preto, sem açúcar',fx:{e:20},set:{cafe:1},gx:64,p:{exp:'feliz',arm:'cup',bag:1},r:'Os olhos abriram 30% a mais. Os óculos até embaçaram de emoção.'},
+     {l:'Não, obrigada',fx:{e:-5},set:{cafe:0},gx:210,p:{exp:'neutra',bag:1},r:'Recusou e foi direto pra mesa. Coragem ou caos? Ninguém sabe.'}]},
+ {id:'login',pc:'login',lb:'Computador',t:510,tr:'hora de trabalhar',mus:'miau',p:{out:'trab',exp:'neutra'},
   txt:'Computador ligado, ventoinha gritando. Hora de encarar o MIAU.',
   o:[{l:'Entrar no MIAU',p:{exp:'brava'},r:'Entrou na terceira tentativa. Normal. É o MIAU.'}]},
- {id:'menu',pc:'menu',lb:'MIAU',t:520,p:{out:'trab',exp:'neutra'},
-  txt:'O MIAU abriu. A fila de pendências também. Por onde começar?',
-  o:[{l:'Atestados (4 na fila)',set:{task:'at'}},{l:'Ponto (batidas esquisitas)',set:{task:'po'}},{l:'Folha (rodar o mês)',set:{task:'fo'}}]},
- {id:'tarefa',pc:'task',lb:'MIAU',t:535,p:{out:'trab',exp:'choque'},
+ {id:'menu',pc:'menu',lb:'MIAU',t:520,mus:'miau',p:{out:'trab',exp:'neutra'},
+  txt:'O MIAU abriu. A fila do Administrativo e do DP também. Por onde a encarregada começa?',
+  o:[{l:'Atestados (4 na fila)',set:{task:'at'}},{l:'Ponto (batidas esquisitas)',set:{task:'po'}},{l:'Folha (rodar o mês)',set:{task:'fo'}},{l:'Compras (pedidos absurdos)',set:{task:'co'}}]},
+ {id:'tarefa',pc:'task',lb:'MIAU',t:535,mus:'miau',p:{out:'trab',exp:'choque'},
   txt:()=>TASK[S.task].txt,o:()=>TASK[S.task].o},
- {id:'fone',pc:'fone',lb:'Telefone',t:600,ring:1,p:{out:'trab',exp:'choque'},
-  txt:'Trrriiiim. O ramal do Departamento Pessoal toca. Nunca é boa notícia.',
-  o:[{l:'Atender com voz de telemarketing',fx:{m:10,e:-10},set:{tel:1},p:{exp:'feliz'},r:'"DP, bom dia!" Era o Clébio perguntando se atestado de planilha vale em dobro. Não vale.'},
+ {id:'fone',pc:'fone',lb:'Telefone',t:600,mus:'miau',ring:1,p:{out:'trab',exp:'choque'},
+  txt:'Trrriiiim. O ramal do Administrativo toca. Nunca é boa notícia.',
+  o:[{l:'Atender com voz de telemarketing',fx:{m:10,e:-10},set:{tel:1},p:{exp:'feliz'},r:'"Administrativo, bom dia!" Era o Clébio perguntando se atestado de planilha vale em dobro. Não vale.'},
      {l:'Deixar tocar e fingir que está em reunião',fx:{m:-5,e:5},set:{tel:0},p:{exp:'brava'},r:'Tocou 11 vezes. Parou. Tocou de novo. Você agora é especialista em digitação fingida.'}]},
- {id:'almoco',sc:'almoco',lb:'Restaurante',t:725,tr:'o tempo passa…',gx:180,p:{out:'trab',exp:'neutra',bag:1},
+ {id:'almoco',sc:'almoco',lb:'Restaurante',t:725,tr:'o tempo passa…',mus:'almoco',gx:180,from:{gx:-60},p:{out:'trab',exp:'neutra',bag:1},
   txt:'Meio-dia. O estômago já mandou três e-mails com "URGENTE" no assunto.',
-  o:[{l:'Almoçar direito: arroz, feijão e ovo',fx:{e:20,m:5},set:{alm:1},p:{exp:'feliz',arm:'plate',bag:1},r:'Prato feito com capricho. Até a balança do quilo ficou orgulhosa.'},
-     {l:'Pular o almoço e beliscar bolacha',fx:{e:-15,m:-5},set:{alm:0},p:{exp:'triste',bag:1},r:'Três bolachas de água e sal e a promessa de jantar direito. Promessa que a gente conhece.'}]},
- {id:'reuniao',pc:'agenda',lb:'MIAU',t:870,tr:'tarde arrastada',p:{out:'trab',exp:'sono'},
+  o:[{l:'Almoçar direito: arroz, feijão e ovo',fx:{e:20,m:5},set:{alm:1},gx:250,p:{exp:'feliz',arm:'plate',bag:1},r:'Montou o prato e foi pesar. Até a balança do quilo ficou orgulhosa.'},
+     {l:'Pular o almoço e beliscar bolacha',fx:{e:-15,m:-5},set:{alm:0},gx:40,p:{exp:'triste',arm:'bolacha',bag:1},r:'Deu meia-volta com um pacote de bolacha de água e sal e a promessa de jantar direito. Promessa que a gente conhece.'}]},
+ {id:'pausa',pc:'cel',cs:'lock',lb:'Pausa',t:780,tr:'pausinha estratégica',mus:'romance',p:{out:'trab',exp:'neutra'},
+  txt:'13h. Barriga cheia, planilha esperando. O celular vibra no bolso. Uma olhadinha não mata ninguém.',
+  o:[{l:'Abrir o Fotogram rapidinho',p:{exp:'feliz'},r:'Rapidinho. Claro. Cinco minutos, no máximo.'},
+     {l:'Abrir o Fotogram "pra ver uma coisa do trabalho"',p:{exp:'feliz'},r:'Coisa do trabalho. Muito importante. Inadiável.'}]},
+ {id:'busca',pc:'cel',cs:'busca',lb:'Fotogram',t:782,mus:'romance',p:{out:'trab',exp:'neutra'},
+  txt:'A lupa está ali. Os dedos digitam sozinhos: G-U-S-T-A-V-O. Pura curiosidade, claro.',
+  o:[{l:'Abrir o perfil',p:{exp:'feliz'},r:'Abriu. Perfil carregando…'},
+     {l:'Abrir o perfil (sem querer, juro)',p:{exp:'feliz'},r:'"Sem querer." O dedo escorregou exatamente em cima do nome. Acontece.'}]},
+ {id:'perfil',pc:'cel',cs:'perfil',lb:'Fotogram',t:783,mus:'romance',p:{out:'trab',exp:'feliz'},
+  txt:'Perfil aberto. O dedo rola sozinho: estádio, palestra, piscina, Brasília, máquina na obra… rola, rola, rola.',
+  o:[{l:'Rolar até o fim (são só 7 posts)',p:{exp:'choque'},r:'Rolou até o último post. Só tem 7, então rolou de novo. E de novo. Parou na foto da piscina.'},
+     {l:'Rolar devagar, analisando cada pixel',p:{exp:'paixao'},r:'Zoom no óculos, zoom no sorriso, zoom no drinque. Análise técnica, claro. Abriu a foto da piscina.'}]},
+ {id:'foto',pc:'cel',cs:'foto',lb:'Fotogram',t:785,mus:'romance',p:{out:'trab',exp:'paixao'},
+  txt:'"Nossa… que o Gustavo é tão lindo." (O pensamento escapou em voz alta. O Josué ouviu.)',
+  o:[{l:'Curtir a foto ❤️',fx:{e:15,m:5},set:{liked:1},p:{exp:'paixao'},r:'Curtiu. A energia subiu 15 pontos só de olhar. A ciência não explica.'},
+     {l:'Curtir, descurtir e curtir de novo',fx:{e:15},set:{liked:1},p:{exp:'paixao'},r:'Curtiu, descurtiu e curtiu de novo. Ele recebeu três notificações. Agora não tem como disfarçar.'}]},
+ {id:'reuniao',pc:'agenda',lb:'MIAU',t:870,tr:'tarde arrastada',mus:'miau',p:{out:'trab',exp:'sono'},
   txt:()=>(S.alm?'O almoço bateu e o sono veio junto. ':'A fome virou tontura. ')+'E chega um convite no MIAU: "Alinhamento sobre o alinhamento (2h)".',
   o:[{l:'Ir à reunião e anotar tudo',fx:{m:10,e:-15},set:{reu:1},p:{exp:'brava'},r:'Duas horas. Decisão final: marcar outra reunião. Mas a sua ata ficou impecável.'},
      {l:'Ficar "gerando relatório" no MIAU',fx:{m:-5,e:5},set:{reu:0},p:{exp:'feliz'},r:'O relatório gerou 0 páginas, mas a barrinha de progresso foi linda de ver.'}]},
- {id:'saida',sc:'escritorio',lb:'Escritório',t:1080,tr:'fim do expediente',off:1,gx:212,p:{out:'trab',exp:'neutra',bag:1},
+ {id:'saida',sc:'escritorio',lb:'Escritório',t:1080,tr:'fim do expediente',mus:'bossa',off:1,gx:212,p:{out:'trab',exp:'neutra',bag:1},
   txt:'18h. Bolsa azul no ombro. O mesmo escritório da manhã, agora com metade das luzes apagadas. O Josué continua lá. Ninguém sabe se ele vai embora algum dia.',
-  o:[{l:'Tchau, gente! Até amanhã!',fx:{m:5},p:{exp:'feliz',arm:'wave',bag:1},bub:()=>[S.f>=50?'tchau, cheirosa!':'tchau! (de longe)'],r:()=>S.f>=50?'Ganhou um "tchau" de volta e um "tá cheirosa hoje, hein".':'Ganhou um "tchau" de volta e um desodorante anônimo na mesa. Recado recebido.'},
-     {l:'Sair à francesa',fx:{e:5},p:{exp:'neutra',bag:1},r:'Ninguém viu você sair. A ninja do Departamento Pessoal ataca de novo.'}]},
- {id:'volta',sc:'carro',lb:'Polo branco',t:1095,p:{out:'trab',exp:'neutra',bag:1},
+  o:[{l:'Tchau, gente! Até amanhã!',fx:{m:5},gx:420,p:{exp:'feliz',arm:'wave',bag:1},bub:()=>[S.f>=50?'tchau, cheirosa!':'tchau! (de longe)'],r:()=>S.f>=50?'Saiu acenando e ganhou um "tá cheirosa hoje, hein" de volta.':'Saiu acenando. Ganhou um "tchau" de volta e, amanhã, vai achar um desodorante anônimo na mesa.'},
+     {l:'Sair à francesa',fx:{e:5},gx:-80,p:{exp:'neutra',bag:1},r:'Saiu de fininho pelo outro lado. A ninja do Administrativo ataca de novo.'}]},
+ {id:'volta',sc:'carro',lb:'Polo branco',t:1095,mus:'rock',cx:66,from:{cx:-240},p:{out:'trab',exp:'neutra',bag:1},
   txt:'O mesmo Polo branco, agora com o pôr do sol no para-brisa. O trânsito, claro, também voltou.',
-  o:[{l:'Cantar alto de novo',fx:{e:5,m:5},p:{exp:'feliz'},bub:()=>['🎤 *refrão*'],r:()=>S.log.ida===0?'O motorista do lado era o mesmo de manhã. Agora ele cantou junto.':'O motorista do lado cantou junto. Uma amizade nasceu no semáforo.'},
-     {l:'Silêncio e pensar na vida',fx:{e:-5},p:{exp:'sono'},r:'Pensou na vida inteira. Conclusão: precisa de um sofá. Urgente.'}]},
- {id:'casa',sc:'casa',lb:'Casa',t:1150,tr:'enfim, em casa',gx:262,cat:'sofa',p:{out:'casa',exp:'neutra',arm:'phone',shoes:false},
-  txt:'Em casa. Sapato pra um lado, bolsa azul no gancho, você pro sofá. O Sr. Bigode nem levantou. Celular na mão…',
-  o:[{l:'Vídeo de gato até perder a noção',fx:{m:5,e:-10},p:{exp:'paixao',arm:'phone',shoes:false},r:'47 vídeos de gato depois, o Sr. Bigode te encara com ciúme.'},
-     {l:'Show antigo de rock no volume máximo',fx:{e:10},p:{exp:'feliz',arm:'wave',shoes:false},r:'Tocou aquela banda da adolescência e, por 4 minutos, você tinha 15 anos de novo.'}]},
- {id:'janta',sc:'casa',lb:'Casa',t:1215,gx:262,cat:'sofa',p:{out:'casa',exp:'sono',shoes:false},
+  o:[{l:'Cantar alto de novo',fx:{e:5,m:5},cx:96,p:{exp:'canta'},bub:()=>['🎶 *refrão*'],r:()=>S.log.ida===0?'O motorista do lado era o mesmo de manhã. Agora ele cantou junto.':'O motorista do lado cantou junto. Uma amizade nasceu no semáforo.'},
+     {l:'Silêncio e pensar na vida',fx:{e:-5},cx:80,mus:'nada',p:{exp:'sono'},r:'Rádio desligado. Pensou na vida inteira. Conclusão: precisa de um sofá. Urgente.'}]},
+ {id:'casa',sc:'casa',lb:'Casa',t:1150,tr:'enfim, em casa',mus:'noite',gx:290,from:{gx:-40},p:{out:'casa',exp:'neutra',arm:'phone',shoes:false,sit:1},
+  txt:'Em casa. Sapato pra um lado, bolsa azul no gancho, você pro sofá. Celular na mão…',
+  o:[{l:'Vídeo de gato até perder a noção',fx:{m:5,e:-10},gx:290,p:{exp:'paixao',arm:'phone',shoes:false,sit:1},r:'47 vídeos de gato depois, você já está pensando em adotar um. Ou virar um.'},
+     {l:'Ouvir a banda favorita da adolescência',fx:{e:10},gx:290,mus:'rock',p:{exp:'canta',arm:'phone',shoes:false,sit:1},r:'Deu play naquela banda da adolescência e cantou baixinho no sofá. Por 4 minutos, tinha 15 anos de novo.'}]},
+ {id:'janta',sc:'casa',lb:'Casa',t:1215,mus:'noite',gx:290,p:{out:'casa',exp:'sono',shoes:false,sit:1},
   txt:'O sofá está ficando macio demais. As pálpebras pesam três quilos cada. E a janta?',
-  o:[{l:'Miojo de 3 minutos (que levam 9)',fx:{e:10},set:{jan:1},p:{exp:'feliz',shoes:false},r:'Gourmet. Tempero inteiro, como manda a tradição.'},
-     {l:'Pedir lanche pelo aplicativo',fx:{e:10,f:-5},set:{jan:0},p:{exp:'feliz',shoes:false},r:'O lanche chegou rápido. A taxa de entrega chegou mais rápido ainda. E o cheiro de batata frita ficou na roupa.'}]},
- {id:'noite',sc:'banheiro',lb:'Banheiro',t:1320,tr:'hora do banho',gx:186,towelHook:false,p:{out:'casa',exp:'triste',towel:1,shoes:false,cat:1},
+  o:[{l:'Miojo de 3 minutos (que levam 9)',fx:{e:10},set:{jan:1},gx:170,p:{exp:'feliz',arm:'tigela',shoes:false},r:'Fez o miojo e voltou com a tigela fumegando. Gourmet: tempero inteiro, como manda a tradição.'},
+     {l:'Pedir lanche pelo aplicativo',fx:{e:10,f:-5},set:{jan:0},gx:290,p:{exp:'feliz',arm:'phone',shoes:false,sit:1},r:'Pediu sem levantar do sofá. A taxa de entrega chegou mais rápido que o lanche. E o cheiro de batata frita ficou na roupa.'}]},
+ {id:'noite',sc:'banheiro',lb:'Banheiro',t:1320,tr:'hora do banho',mus:'noite',gx:186,from:{gx:420},towelHook:false,p:{out:'casa',exp:'triste',towel:1,shoes:false,cat:1},
   txt:()=>S.bm?'22h. O chuveiro de novo. Você já tomou um hoje… Dois banhos no mesmo dia? Isso nunca foi testado em humanos.':'22h. O chuveiro de novo. Desta vez não tem desodorante que salve. Não tem jeito… ou tem?',
-  o:[{l:'Encarar o chuveiro',set:{bn:1},morph:1,p:{exp:'choque',towel:1,shoes:false,cat:1},r:'Espera… tem alguma coisa estranha acontecendo…'},
-     {l:'Fugir do banho',set:{bn:0},morph:1,p:{exp:'choque',towel:1,shoes:false,cat:1},r:'Espera… tem alguma coisa estranha acontecendo…'}]}
+  o:[{l:'Encarar o chuveiro',set:{bn:1},morph:1,gx:96,mus:'magia',p:{exp:'choque',towel:1,shoes:false,cat:1},r:'Deu dois passos em direção ao chuveiro… espera, tem alguma coisa estranha acontecendo…'},
+     {l:'Fugir do banho',set:{bn:0},morph:1,gx:290,mus:'magia',p:{exp:'choque',towel:1,shoes:false,cat:1},r:'Saiu de fininho do banheiro… espera, tem alguma coisa estranha acontecendo…'}]}
 ];
 /* ===== motor ===== */
 let S,bi=0,phase='intro',last=null,curOpts=[],ringT=null,mTs=[];
@@ -685,8 +878,23 @@ const tmin=b=>b.t+(S&&S.atraso&&b.t<720?22:0);
 const perOf=m=>m<720?'Manhã':m<810?'Almoço':m<1080?'Tarde':m<1140?'Fim de tarde':'Noite';
 const val=x=>typeof x==='function'?x(S):x;
 const clamp=v=>Math.max(0,Math.min(100,v));
+function moodTxt(){
+  const e=S.e<25?'zumbi':S.e<50?'sonolenta':S.e<75?'acordada':'elétrica';
+  const f=S.f<30?'perigosa':S.f<55?'duvidosa':S.f<80?'cheirosa':'perfumada';
+  const m=S.m<30?'evitada':S.m<55?'de boa':S.m<80?'querida':'ídola do escritório';
+  return e+' · '+f+' · '+m;
+}
 function meters(){
-  [['E','e'],['F','f'],['M','m']].forEach(([id,k])=>{const el=$('m'+id);el.querySelector('span').textContent=S[k];el.querySelector('.bar i').style.width=S[k]+'%'});
+  [['E','e'],['F','f'],['M','m']].forEach(([id,k])=>{const el=$('m'+id);el.querySelector('b>span:last-child').textContent=S[k];el.querySelector('.bar i').style.width=S[k]+'%';el.classList.toggle('low',S[k]<20)});
+  $('mood').textContent=moodTxt();
+  const it=[];
+  if(S.atraso)it.push('⏰ atrasada');
+  if(S.bm===1)it.push('🚿 banho');if(S.bm===0)it.push('🧴 desodorante');
+  if(S.cafe===1)it.push('☕ café');
+  if(S.alm===1)it.push('🍳 PF');if(S.alm===0)it.push('🍪 bolacha');
+  if(S.liked)it.push('❤️ curtiu a foto');
+  if(S.jan===1)it.push('🍜 miojo');if(S.jan===0)it.push('🍔 lanche');
+  $('inv').innerHTML=it.length?it.map(x=>`<span>${x}</span>`).join(''):'<em>Hoje: nada ainda (só sono)</em>';
 }
 function bump(k,d){
   const id={e:'mE',f:'mF',m:'mM'}[k],el=$(id),c=document.createElement('span');
@@ -699,19 +907,35 @@ function hud(b){
   $('late').textContent=S.atraso&&b.t<720?'atrasada':'';
   $('dayb').style.width=Math.round(Math.min(1,(m-360)/(1320-360))*100)+'%';
 }
+let lastKey='';
 function drawStage(b,ph){
   const st=$('stage');
-  const p=Object.assign({},b.p,ph!=='choose'&&last&&last.p||{});
+  const L=ph!=='choose'&&last?last:{};
+  const p=Object.assign({},b.p,L.p||{});
+  $('sface').innerHTML=girl(Object.assign({},p,{arm:'down',sit:0,lie:0,cat:0,towel:0}));
   if(b.pc){
-    st.classList.add('pc');
-    $('miau').innerHTML=miau(b,ph)+`<div class="av" aria-hidden="true"><svg viewBox="38 18 64 64">${girl(Object.assign({},p,{arm:'down'}))}</svg></div>`;
+    st.classList.add('pc');lastKey='pc';
+    $('miau').innerHTML=miau(b,ph)+(p.exp==='paixao'&&b.pc==='cel'?'<div class="hrt" aria-hidden="true">❤️💕❤️</div>':'')+`<div class="av${b.pc==='cel'?' big':''}" aria-hidden="true"><svg viewBox="38 18 64 64">${girl(Object.assign({},p,{arm:'down',sit:0,fone:0}))}</svg></div>`;
     return;
   }
   st.classList.remove('pc');
-  const c={min:tmin(b),p,b,ph,cat:b.cat,towelHook:b.towelHook,bagHook:b.sc==='casa'&&b.t<720?true:b.t>=1080,
-    water:ph!=='choose'&&last&&last.water,bub:ph!=='choose'&&last&&last.bub?last.bub(S):null};
-  c.g=b.sc==='carro'?'':place(b.gx||180,p,.8,244,p.cat?'mo':'');
+  const gx=L.gx!==undefined?L.gx:(b.gx||180),cx=L.cx!==undefined?L.cx:(b.cx||66);
+  const c={min:tmin(b),p,b,ph,cx,lie:p.lie,shower:!!L.shower,towelHook:b.towelHook,bagHook:true,
+    water:!!L.water,bub:L.bub?L.bub(S):null};
+  c.g=b.sc==='carro'?'':place(gx,p,.8,244,p.cat?'mo':'');
+  const old={};
+  if(!FAST){
+    if(lastKey===b.sc)['who','car'].forEach(id=>{const e=document.getElementById(id);if(e)old[id]=e.style.transform});
+    else if(ph==='choose'&&b.from){if(b.from.gx!==undefined)old.who=tfWho(b.from.gx,p);if(b.from.cx!==undefined)old.car=tfCar(b.from.cx)}
+  }
   $('sv').innerHTML=SC[b.sc](c);
+  lastKey=b.sc;
+  /* anda de onde estava ate o lugar novo */
+  ['who','car'].forEach(id=>{
+    const e=document.getElementById(id);if(!e||!old[id]||old[id]===e.style.transform)return;
+    const tg=e.style.transform;e.style.transition='none';e.style.transform=old[id];e.getBoundingClientRect();
+    e.style.transition='';e.style.transform=tg;e.classList.add('walk');setTimeout(()=>e.classList.remove('walk'),1150);
+  });
   $('sv').setAttribute('aria-label','Cena: '+b.lb+', '+fmt(c.min));
 }
 function card(lb,t,re){$('lb').textContent=lb;$('txt').textContent=t;$('card').classList.toggle('re',!!re)}
@@ -722,6 +946,7 @@ function buttons(list){
 function stopRing(){clearInterval(ringT);ringT=null}
 function go(i){
   bi=i;const b=B[i];
+  music(b.mus);
   const show=()=>{
     phase='choose';hud(b);drawStage(b,'choose');
     card(b.lb+' · '+fmt(tmin(b)),val(b.txt));
@@ -745,6 +970,7 @@ function choose(k){
   if(o.set)Object.assign(S,o.set);
   if(o.fx){let up=0;Object.keys(o.fx).forEach(key=>{const d=o.fx[key],n=clamp(S[key]+d),real=n-S[key];S[key]=n;if(real){bump(key,real);up+=real}});meters();if(!o.sfx)(up>=0?SFX.up:SFX.down)()}
   if(o.sfx)SFX[o.sfx]();
+  if(o.mus)music(o.mus);
   last=o;
   if(!o.r){phase='react';next();return}
   phase='react';
@@ -763,7 +989,7 @@ function runMorph(){
   if(FAST||calm){for(let n=1;n<=5;n++)who.classList.add('m'+n);fin();return}
   let n=0;
   const step=()=>{n++;who.classList.add('m'+n);SFX.morph(n);if(n<5)mTs.push(setTimeout(step,n===4?900:800));else mTs.push(setTimeout(fin,800))};
-  mTs.push(setTimeout(step,700));
+  mTs.push(setTimeout(step,1300));
   $('stage').onclick=()=>{if(phase!=='react'||!B[bi].p.cat)return;mTs.forEach(clearTimeout);mTs=[];for(let i=1;i<=5;i++)who.classList.add('m'+i);fin()};
 }
 function next(){
@@ -776,7 +1002,7 @@ function verdict(){
   if(S.f>=70&&S.m>=60)return['Funcionária do mês (e cheirosa)','Spoiler: nem precisava do banho para ser a melhor pessoa daquele escritório.'];
   if(S.f<30)return['Lenda do desodorante','O cheiro é discutível. A companhia, não: essa é nota dez, todo santo dia.'];
   if(S.e<25)return['Zumbi certificada','Mesmo no modo zumbi, continua sendo a pessoa mais legal da sala.'];
-  if(S.m>=65)return['Rainha do Departamento Pessoal','Resolve atestado, ponto e folha e ainda deixa o dia dos outros mais leve. Talento raro.'];
+  if(S.m>=65)return['Encarregada do Administrativo (com louvor)','Resolve compra, ponto, folha e atestado e ainda deixa o dia dos outros mais leve. Encarregada de respeito.'];
   return['Sobrevivente da rotina','Sobreviveu a mais um dia e ainda saiu com o melhor óculos do prédio.'];
 }
 function ending(){
@@ -788,7 +1014,8 @@ function ending(){
     'Banho da manhã: '+(S.bm?'tomou 🫧':'desodorante 🙃'),
     'Café: '+(S.cafe?'sim ☕':'recusou'),
     'Bom dia: '+(S.bd?'pra todo mundo':'modo ninja'),
-    'MIAU: '+({at:'atestados',po:'ponto',fo:'folha'})[S.task],
+    'MIAU: '+({at:'atestados',po:'ponto',fo:'folha',co:'compras'})[S.task],
+    'Pausa: stalkeou o Gustavo 😍',
     'Telefone: '+(S.tel?'atendeu':'deixou tocar'),
     'Almoço: '+(S.alm?'prato feito':'bolacha'),
     'Reunião: '+(S.reu?'foi e anotou':'"relatório"'),
@@ -796,11 +1023,11 @@ function ending(){
   ];
   $('rb').innerHTML=bd.map(x=>`<span class="badge">${x}</span>`).join('');
   $('game').classList.remove('on');$('end').classList.add('on');
-  window.scrollTo(0,0);crash();
+  music('rock');window.scrollTo(0,0);crash();
 }
 function start(){
   stopRing();mTs.forEach(clearTimeout);mTs=[];
-  S={e:35,f:40,m:50,log:{}};last=null;
+  S={e:35,f:40,m:50,log:{}};last=null;lastKey='';
   meters();
   $('intro').classList.remove('on');$('end').classList.remove('on');$('game').classList.add('on');
   window.scrollTo(0,0);
@@ -821,7 +1048,7 @@ $('cover').innerHTML=(()=>{
 $('endart').innerHTML=(()=>{
   let s=`<rect width="360" height="230" fill="#cfe9e5"/><rect y="186" width="360" height="44" fill="#efe7da"/>`;
   s+=`<g class="mo m1 m2 m3 m4 m5" transform="translate(${150-70*.78} ${228-250*.78}) scale(.78)">${girl({out:'casa',cat:1,shoes:false})}</g>`;
-  s+=bigode(258,178,true)+bubble(258,118,'finalmente, colega');
+  s+=bubble(196,52,'miau.');
   s+=star(40,40,9)+star(320,50,8)+star(60,150,6);
   return s;
 })();
@@ -829,7 +1056,7 @@ if(location.hash==='#teste')window.__jogo={
   get S(){return S},get bi(){return bi},get phase(){return phase},get opts(){return curOpts},B,TASK,go,choose,next,start,
   set fast(v){FAST=v},
   auto(k){FAST=true;start();let g=0;while(phase!=='end'&&g++<300){if(phase==='choose')choose(Math.min(k,curOpts.length-1));else if(phase==='react'||phase==='after')next();else break}FAST=false;return{phase,S:JSON.parse(JSON.stringify(S)),title:$('rt').textContent}},
-  get ti(){return ti},get mode(){return mode},get song(){return song},get blob(){return fromBlob},pre
+  get ti(){return ti},get mus(){return curMus},get songOn(){return songOn},get th(){return th},get song(){return song},get blob(){return fromBlob},pre
 };
 }
 </script>
