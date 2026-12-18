@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuga do banho</title>
+<meta name="claude:search" content="Um joguinho de brincadeira feito para uma amiga abrir no celular. Na abertura, o desenho de uma moça de cabelo comprido e óculos redondos se transforma em uma gata de óculos e aparece um recado. No jogo, a gata corre e pula para fugir do banho: sabonete, patinho de borracha, balde e chuveiro. O placar conta os dias sem tomar banho, com trilha de rock.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#ffd500;--k:#141414;--p:#ff2e88;--w:#fffdf5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--y) radial-gradient(circle,#ebc300 1.3px,transparent 1.8px) 0 0/14px 14px;color:var(--k);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:520px;margin:0 auto;padding:12px 16px 0}
+#sname{font:17px 'Archivo Black',Impact,sans-serif;white-space:nowrap}
+#mute{font:500 14px Rubik,sans-serif;color:var(--k);background:none;border:2px solid var(--k);border-radius:8px;min-height:44px;padding:0 10px;cursor:pointer}
+main{max-width:520px;margin:0 auto;padding:4px 16px 40px}
+.stage{display:none}
+.stage.on{display:block}
+h1,h2{font-family:'Archivo Black',Impact,sans-serif;font-weight:400;line-height:1.08;margin:0}
+.marker{font-family:'Permanent Marker',cursive}
+.btn{font:19px 'Archivo Black',Impact,sans-serif;color:var(--y);background:var(--k);border:0;border-radius:12px;min-height:54px;padding:10px 30px;cursor:pointer;box-shadow:4px 4px 0 var(--p)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--p)}
+.btn.alt{font-size:16px;background:var(--w);color:var(--k);border:3px solid var(--k);box-shadow:3px 3px 0 var(--k);min-height:48px;padding:6px 16px}
+.row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:10px}
+
+/* abertura */
+.fig{width:min(76vw,310px);margin:10px auto 0}
+.fig svg{display:block;width:100%;height:auto}
+.fig g{transform-box:fill-box;transform-origin:50% 55%}
+#cat,#poof{opacity:0}
+.fig.t #her{opacity:0;animation:out .45s ease-in}
+.fig.t #cat{opacity:1;animation:pop .55s .4s cubic-bezier(.2,1.6,.4,1) backwards}
+.fig.t #poof{animation:poof .75s .2s ease-out}
+@keyframes out{from{opacity:1;transform:none}to{opacity:0;transform:scale(.2) rotate(200deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+@keyframes poof{0%{opacity:0;transform:scale(.3)}35%{opacity:1;transform:scale(1.1) rotate(10deg)}100%{opacity:0;transform:scale(1.5) rotate(22deg)}}
+#msg{font-size:clamp(27px,7.6vw,38px);text-align:center;margin-top:14px}
+.late{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;pointer-events:none}
+.late.on{opacity:1;transform:none;pointer-events:auto}
+
+/* jogo */
+.hud{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0}
+.hud div{display:flex;flex-direction:column}
+.hud div+div{align-items:flex-end}
+.hud .lab{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.hud b{font:32px/1 'Archivo Black',Impact,sans-serif}
+#toast{min-height:2.7em;margin:8px 0;font-size:19px;line-height:1.3;text-align:center;display:flex;align-items:center;justify-content:center}
+#arena{position:relative;border:3px solid var(--k);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--k);background:var(--w);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#cv{display:block;width:100%;height:340px;touch-action:none}
+#over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px 16px;background:rgba(255,253,245,.95);overflow:auto;text-align:center}
+#over h2{font-size:25px}
+#over p{margin:0}
+.note{border:2px dashed var(--p);border-radius:10px;padding:8px 10px;font-size:16px;line-height:1.35}
+.small{font-size:15px}
+#shareMsg{font-size:14px;min-height:1.4em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span id="sname">Fuga do banho</span>
+  <button type="button" id="mute">Som: ligado</button>
+</header>
+<main>
+  <section class="stage on" id="s0">
+    <div class="fig" id="fig" role="img" aria-label="Desenho de uma moça de cabelo comprido e óculos redondos que se transforma em uma gata de óculos">
+      <svg viewBox="0 0 300 330" aria-hidden="true">
+        <circle cx="150" cy="170" r="132" fill="#ff2e88" stroke="#141414" stroke-width="4"/>
+        <g id="her" stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M86 150 C80 62 220 62 214 150 L222 292 L78 292 Z" fill="#a9825a"/>
+          <path d="M52 334 C54 268 96 246 150 246 C204 246 246 268 248 334 Z" fill="#1d1d22"/>
+          <path d="M136 212 L136 250 Q150 264 164 250 L164 212 Z" fill="#f2cfb4"/>
+          <ellipse cx="150" cy="160" rx="47" ry="58" fill="#f2cfb4"/>
+          <path d="M150 98 Q110 104 103 160 Q98 226 104 290 L80 292 Q78 210 86 146 Q92 70 150 74 Z" fill="#a9825a"/>
+          <path d="M150 98 Q190 104 197 160 Q202 226 196 290 L220 292 Q222 210 214 146 Q208 70 150 74 Z" fill="#a9825a"/>
+          <path d="M117 139 q12 -7 24 -1 M159 138 q12 -6 24 1" fill="none" stroke-width="3"/>
+          <ellipse cx="130" cy="163" rx="3.6" ry="4.6" fill="#141414" stroke="none"/>
+          <ellipse cx="170" cy="163" rx="3.6" ry="4.6" fill="#141414" stroke="none"/>
+          <circle cx="129" cy="162" r="20.5" fill="rgba(255,255,255,.3)" stroke="#3b2b22" stroke-width="3.5"/>
+          <circle cx="171" cy="162" r="20.5" fill="rgba(255,255,255,.3)" stroke="#3b2b22" stroke-width="3.5"/>
+          <path d="M146 157 Q150 152 154 157" fill="none" stroke="#3b2b22" stroke-width="3.5"/>
+          <path d="M150 175 q-5 11 2 13" fill="none" stroke-width="2.5"/>
+          <path d="M139 197 q11 8 22 0" fill="none" stroke="#b3475a" stroke-width="3.5"/>
+          <path d="M137 251 q13 13 26 0" fill="none" stroke="#d9b24c" stroke-width="2.5"/>
+          <path d="M228 264 L200 334" fill="none" stroke="#2c4a7c" stroke-width="9"/>
+          <rect x="186" y="302" width="84" height="40" rx="10" fill="#3d5f96"/>
+        </g>
+        <g id="poof">
+          <polygon id="star" points="" fill="#fffdf5" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+          <text x="150" y="186" text-anchor="middle" font-family="'Permanent Marker',cursive" font-size="46" fill="#141414">POOF</text>
+        </g>
+        <g id="cat" stroke="#141414" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M206 288 C264 282 264 214 232 206" fill="none" stroke-width="24"/>
+          <path d="M206 288 C264 282 264 214 232 206" fill="none" stroke="#c48a52" stroke-width="16"/>
+          <ellipse cx="150" cy="274" rx="64" ry="62" fill="#c48a52"/>
+          <ellipse cx="150" cy="292" rx="32" ry="42" fill="#fff3dc" stroke="none"/>
+          <path d="M92 138 L90 66 L140 108 Z" fill="#c48a52"/>
+          <path d="M208 138 L210 66 L160 108 Z" fill="#c48a52"/>
+          <path d="M100 116 L99 86 L121 104 Z" fill="#ff9fc6" stroke="none"/>
+          <path d="M200 116 L201 86 L179 104 Z" fill="#ff9fc6" stroke="none"/>
+          <ellipse cx="150" cy="160" rx="68" ry="58" fill="#c48a52"/>
+          <path d="M138 108 v13 M150 104 v18 M162 108 v13" fill="none" stroke="#8a5a30" stroke-width="5"/>
+          <ellipse cx="150" cy="188" rx="27" ry="18" fill="#fff3dc" stroke="none"/>
+          <path d="M144 178 L156 178 L150 186 Z" fill="#ff2e88" stroke-width="2.5"/>
+          <path d="M150 186 q-9 12 -18 3 M150 186 q9 12 18 3" fill="none" stroke-width="3"/>
+          <path d="M108 186 L70 178 M108 194 L72 200 M192 186 L230 178 M192 194 L228 200" fill="none" stroke-width="2.5"/>
+          <ellipse cx="126" cy="158" rx="8" ry="11" fill="#141414" stroke="none"/>
+          <ellipse cx="174" cy="158" rx="8" ry="11" fill="#141414" stroke="none"/>
+          <circle cx="129" cy="154" r="3" fill="#fff" stroke="none"/>
+          <circle cx="177" cy="154" r="3" fill="#fff" stroke="none"/>
+          <circle cx="126" cy="158" r="22" fill="rgba(255,255,255,.26)" stroke="#3b2b22" stroke-width="3.5"/>
+          <circle cx="174" cy="158" r="22" fill="rgba(255,255,255,.26)" stroke="#3b2b22" stroke-width="3.5"/>
+          <path d="M148 153 Q150 150 152 153" fill="none" stroke="#3b2b22" stroke-width="3.5"/>
+        </g>
+      </svg>
+    </div>
+    <h1 id="msg" class="late">Já deu de perceber que te acho uma gatinha né?</h1>
+    <div class="row late" id="startRow"><button type="button" id="start" class="btn" disabled>Começar</button></div>
+  </section>
+
+  <section class="stage" id="s1">
+    <div class="hud">
+      <div><span class="lab">Dias sem banho</span><b id="days">0</b></div>
+      <div><span class="lab">Recorde</span><b id="best">0</b></div>
+    </div>
+    <p id="toast" class="marker" aria-live="polite"></p>
+    <div id="arena">
+      <canvas id="cv" aria-label="Jogo: uma gata de óculos corre fugindo do banho. Toque para pular."></canvas>
+      <div id="over" hidden>
+        <h2>Você tomou banho. Finalmente.</h2>
+        <p id="res"></p>
+        <p class="note" id="rec" hidden><b>Recado secreto:</b> tá bom, você venceu. Com banho ou sem banho, continua gatinha. Mas toma banho.</p>
+        <p class="small" id="lock">Aguenta 60 dias sem banho pra liberar um recado secreto.</p>
+        <div class="row">
+          <button type="button" id="again" class="btn">De novo</button>
+          <button type="button" id="share" class="btn alt">Mandar meu resultado</button>
+        </div>
+        <p id="shareMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const S={m:false};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* som: um rock de fundo sintetizado no navegador */
+let ac=null,master,shaper,drums,noiseBuf,timer=null,nextT=0,stepN=0;
+const EI=60/152/2;
+function initAudio(){
+  if(ac)return true;
+  try{
+    ac=new(window.AudioContext||window.webkitAudioContext)();
+    master=ac.createGain();master.gain.value=S.m?0:.7;master.connect(ac.destination);
+    const curve=new Float32Array(2048);for(let i=0;i<2048;i++)curve[i]=Math.tanh(4*(i/1024-1));
+    shaper=ac.createWaveShaper();shaper.curve=curve;
+    const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;
+    const g=ac.createGain();g.gain.value=.15;shaper.connect(lp);lp.connect(g);g.connect(master);
+    drums=ac.createGain();drums.gain.value=.5;drums.connect(master);
+    noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);
+    const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    return true;
+  }catch(e){ac=null;return false}
+}
+function env(g,t,peak,dur){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur)}
+function gtr(root,t,acc){
+  const dur=acc?EI*.95:EI*.5,pre=ac.createBiquadFilter(),g=ac.createGain();
+  pre.type='lowpass';pre.frequency.value=acc?2400:750;env(g,t,acc?.9:.7,dur);
+  [1,1.5,2].forEach(m=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=root*m;o.connect(pre);o.start(t);o.stop(t+dur+.03)});
+  pre.connect(g);g.connect(shaper);
+}
+function bass(root,t){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=root;env(g,t,.3,EI*.9);o.connect(g);g.connect(master);o.start(t);o.stop(t+EI)}
+function noise(t,type,freq,peak,dur){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;f.type=type;f.frequency.value=freq;env(g,t,peak,dur);s.connect(f);f.connect(g);g.connect(drums);s.start(t);s.stop(t+dur+.03)}
+function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.1);env(g,t,.95,.15);o.connect(g);g.connect(drums);o.start(t);o.stop(t+.18)}
+function crash(t){if(ac)noise(t||ac.currentTime,'highpass',4500,.5,1.3)}
+function schedule(){
+  if(!ac||ac.state!=='running')return;
+  if(nextT<ac.currentTime)nextT=ac.currentTime+.05;
+  while(nextT<ac.currentTime+.35){
+    const i=stepN%32,bar=i>>3,e=i&7;
+    let root=[82.41,98,110,130.81][bar];
+    if(bar===3&&e>=4)root=146.83;
+    gtr(root,nextT,e===0||e===3||e===6);bass(root,nextT);
+    noise(nextT,'highpass',7000,.16,.035);
+    if(e===0||e===4||(e===3&&bar%2===1))kick(nextT);
+    if(e===2||e===6)noise(nextT,'bandpass',1800,.6,.13);
+    if(i===0&&stepN%64===0)crash(nextT);
+    stepN++;nextT+=EI;
+  }
+}
+function startMusic(){
+  if(timer||!initAudio())return;
+  if(ac.state==='suspended')ac.resume();
+  nextT=ac.currentTime+.08;stepN=0;
+  timer=setInterval(schedule,90);schedule();
+}
+function stopMusic(){clearInterval(timer);timer=null}
+
+/* trilha de verdade: o trecho oficial da musica (30 s, servido pela Apple), em laco; se nao tocar, entra o rock sintetizado */
+const TRACK='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/10/3b/0c103b26-8f41-bd84-30ce-fb68e47a20b7/mzaf_11324535631769827053.plus.aac.p.m4a';
+let song=null,songBad=false,songT=null,mode='none',wantSound=false;
+function songInit(){
+  try{
+    song=new Audio();song.preload='auto';song.loop=true;
+    song.addEventListener('error',()=>{songBad=true;if(mode==='real')songFail()});
+    song.src=TRACK;
+  }catch(e){song=null;songBad=true}
+}
+function songFail(){
+  songBad=true;clearTimeout(songT);songT=null;
+  try{if(song)song.pause()}catch(e){}
+  if(wantSound&&mode!=='synth'){mode='synth';startMusic()}
+}
+function songPlay(){
+  let p;try{p=song.play()}catch(e){songFail();return}
+  if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;if(mode==='real')songFail()});
+}
+function soundOn(){
+  wantSound=true;
+  if(initAudio()&&ac.state==='suspended')ac.resume();
+  if(mode==='real'){if(song.paused)songPlay();return}
+  if(mode==='synth'){if(!timer)startMusic();return}
+  if(!song||songBad){mode='synth';startMusic();return}
+  mode='real';song.muted=S.m;songPlay();
+  clearTimeout(songT);
+  songT=setTimeout(()=>{songT=null;if(mode==='real'&&!document.hidden&&!(song.currentTime>0))songFail()},4000);
+}
+function sfx(f0,f1,dur,type,peak){
+  if(!ac||ac.state!=='running')return;
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  env(g,t,peak,dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.03);
+}
+function splashS(){if(ac&&ac.state==='running')noise(ac.currentTime,'lowpass',1300,.95,.45)}
+function mu(){$('mute').textContent=S.m?'Som: desligado':'Som: ligado'}
+$('mute').addEventListener('click',()=>{
+  S.m=!S.m;mu();
+  if(ac)master.gain.setTargetAtTime(S.m?0:.7,ac.currentTime,.02);
+  if(song)song.muted=S.m;
+});
+songInit();
+
+/* abertura: o desenho vira gata, aparece o recado e o botao */
+{
+  let p='';
+  for(let i=0;i<24;i++){const a=i*Math.PI/12,r=i%2?74:118;p+=(150+Math.cos(a)*r).toFixed(1)+','+(170+Math.sin(a)*r).toFixed(1)+' '}
+  $('star').setAttribute('points',p.trim());
+}
+function turn(){
+  $('fig').classList.add('t');
+  setTimeout(()=>{$('msg').classList.add('on');$('startRow').classList.add('on');$('start').disabled=false},calm?0:1000);
+}
+setTimeout(turn,calm?400:1500);
+
+/* jogo */
+const cv=$('cv'),x=cv.getContext('2d');
+const GRAV=2400,JV=820,CATX=54,CATW=54,CATH=46,GH=52;
+const FR=[
+  [0,'Toca na tela pra pular. Foge do banho.'],
+  [5,'5 dias. Normal pra você.'],
+  [12,'12 dias. Gata se lambe, então tá valendo.'],
+  [25,'25 dias. Os vizinhos já comentaram.'],
+  [40,'40 dias. A vigilância sanitária ligou.'],
+  [60,'60 dias. Recado secreto liberado.'],
+  [80,'80 dias. Nem show de rock deixa assim.'],
+  [100,'100 dias. Isso já é patrimônio histórico.'],
+  [150,'150 dias. Lenda. Fedorenta, mas lenda.']
+];
+const G={run:false,over:false,t:0,dist:0,y:0,vy:0,ground:true,buf:0,obs:[],next:0,days:0,lastHi:false,hint:false,fi:1,W:340,H:340};
+let best=0,unlocked=false,raf=0,last=0,lastDays=0;
+try{best=+localStorage.getItem('fuga.best')||0;unlocked=localStorage.getItem('fuga.rec')==='1'}catch(e){}
+function size(){
+  const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);
+  G.W=Math.max(260,r.width||340);G.H=r.height||340;
+  cv.width=Math.round(G.W*d);cv.height=Math.round(G.H*d);x.setTransform(d,0,0,d,0,0);
+}
+const speed=()=>Math.min(560,280+G.t*5);
+function toast(s){$('toast').textContent=s}
+function reset(){
+  Object.assign(G,{run:false,over:false,t:0,dist:0,y:0,vy:0,ground:true,buf:0,obs:[],next:380,days:0,lastHi:false,hint:false,fi:1});
+  $('days').textContent='0';$('best').textContent=best;toast(FR[0][1]);
+}
+function startGame(){
+  $('over').hidden=true;$('shareMsg').textContent='';
+  size();reset();G.run=true;last=0;
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);draw();
+}
+function jump(){
+  if(!G.run)return;
+  if(G.ground){G.ground=false;G.vy=JV;G.buf=0;sfx(380,760,.1,'sine',.2)}
+  else G.buf=.12;
+}
+function release(){if(!G.ground&&G.vy>380)G.vy=380}
+function spawn(){
+  let o;
+  if(G.t>7&&!G.lastHi&&Math.random()<.3){
+    o={k:'chuveiro',hi:true,w:30,clear:68};
+    if(!G.hint){G.hint=true;toast('Chuveiro! Passa por baixo, não pula.')}
+  }else{
+    const k=['sabonete','pato','balde'][Math.floor(Math.random()*(G.t>4?3:2))];
+    o={k,hi:false,w:{sabonete:42,pato:38,balde:40}[k],h:{sabonete:24,pato:34,balde:50}[k]};
+  }
+  o.x=G.W+20;G.obs.push(o);G.lastHi=o.hi;
+  G.next=speed()*(.95+Math.random()*.85);
+}
+function step(dt){
+  const sp=speed();
+  G.t+=dt;G.dist+=sp*dt;
+  if(G.buf>0)G.buf-=dt;
+  if(!G.ground){
+    G.vy-=GRAV*dt;G.y+=G.vy*dt;
+    if(G.y<=0){G.y=0;G.vy=0;G.ground=true;if(G.buf>0)jump()}
+  }
+  G.next-=sp*dt;if(G.next<=0)spawn();
+  for(const o of G.obs)o.x-=sp*dt;
+  if(G.obs.length&&G.obs[0].x+G.obs[0].w<-30)G.obs.shift();
+  const a=CATX+10,b=CATX+CATW-10,top=G.y+CATH-8,bot=G.y+4;
+  for(const o of G.obs){
+    if(o.x<b&&o.x+o.w>a&&(o.hi?top>o.clear:bot<o.h-4)){hit();return}
+  }
+  const d=Math.floor(G.t*2);
+  if(d!==G.days){
+    G.days=d;$('days').textContent=d;
+    while(G.fi<FR.length&&d>=FR[G.fi][0]){toast(FR[G.fi][1]);sfx(880,1320,.08,'square',.05);G.fi++}
+  }
+}
+function hit(){
+  G.run=false;G.over=true;cancelAnimationFrame(raf);
+  splashS();
+  const d=G.days;lastDays=d;let rec=false;
+  if(d>best){best=d;rec=true;try{localStorage.setItem('fuga.best',String(best))}catch(e){}}
+  if(d>=60&&!unlocked){unlocked=true;try{localStorage.setItem('fuga.rec','1')}catch(e){}}
+  draw();
+  setTimeout(()=>{
+    if(!G.over)return;
+    $('res').textContent=(d===1?'Foi 1 dia sem banho.':'Foram '+d+' dias sem banho.')+(rec&&d>0?' Recorde novo.':'');
+    $('rec').hidden=!unlocked;$('lock').hidden=unlocked;
+    $('best').textContent=best;$('over').hidden=false;
+  },calm?0:600);
+}
+function frame(ts){
+  if(!G.run)return;
+  if(!last)last=ts;
+  const dt=Math.min(.033,(ts-last)/1000);last=ts;
+  step(dt);draw();
+  if(G.run)raf=requestAnimationFrame(frame);
+}
+
+function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function drawObs(o,gy){
+  x.lineWidth=2.5;x.strokeStyle='#141414';x.lineJoin='round';x.lineCap='round';
+  if(o.k==='sabonete'){
+    rr(o.x,gy-o.h,o.w,o.h,8);x.fillStyle='#ff2e88';x.fill();x.stroke();
+    x.fillStyle='#fff';[[9,-7,5],[21,-12,7],[32,-6,4]].forEach(([a,b,r])=>{x.beginPath();x.arc(o.x+a,gy-o.h+b,r,0,7);x.fill();x.stroke()});
+  }else if(o.k==='pato'){
+    x.fillStyle='#ffd500';
+    x.beginPath();x.ellipse(o.x+16,gy-12,16,12,0,0,7);x.fill();x.stroke();
+    x.beginPath();x.arc(o.x+23,gy-25,9,0,7);x.fill();x.stroke();
+    x.fillStyle='#ff7a00';x.beginPath();x.moveTo(o.x+31,gy-28);x.lineTo(o.x+38,gy-25);x.lineTo(o.x+31,gy-22);x.closePath();x.fill();x.stroke();
+    x.fillStyle='#141414';x.beginPath();x.arc(o.x+25,gy-27,1.8,0,7);x.fill();
+  }else if(o.k==='balde'){
+    x.beginPath();x.ellipse(o.x+o.w/2,gy-o.h,o.w/2-3,12,0,Math.PI,0);x.stroke();
+    x.beginPath();x.moveTo(o.x,gy-o.h);x.lineTo(o.x+o.w,gy-o.h);x.lineTo(o.x+o.w-6,gy);x.lineTo(o.x+6,gy);x.closePath();x.fillStyle='#9aa7b8';x.fill();x.stroke();
+    x.beginPath();x.ellipse(o.x+o.w/2,gy-o.h,o.w/2,5,0,0,7);x.fillStyle='#2aa7ff';x.fill();x.stroke();
+  }else{
+    const cx=o.x+o.w/2,by=gy-o.clear;
+    x.fillStyle='#9aa7b8';x.fillRect(cx-3,0,6,34);x.strokeRect(cx-3,-3,6,37);
+    x.beginPath();x.moveTo(cx-8,34);x.lineTo(cx+8,34);x.lineTo(cx+o.w/2+3,48);x.lineTo(cx-o.w/2-3,48);x.closePath();x.fill();x.stroke();
+    x.strokeStyle='#2aa7ff';x.lineWidth=3;x.setLineDash([10,8]);x.lineDashOffset=-((G.t*220)%18);
+    x.beginPath();for(let i=0;i<4;i++){const a=o.x+3+i*(o.w-6)/3;x.moveTo(a,53);x.lineTo(a,by)}x.stroke();
+    x.setLineDash([]);x.lineDashOffset=0;
+  }
+}
+function drawCat(a,b){
+  const ph=Math.floor(G.dist/20)%2;
+  x.lineJoin='round';x.lineCap='round';
+  x.strokeStyle='#141414';x.lineWidth=9;x.beginPath();x.moveTo(a+9,b-22);x.quadraticCurveTo(a-9,b-24,a-3,b-45);x.stroke();
+  x.strokeStyle='#c48a52';x.lineWidth=4.5;x.stroke();
+  const L=!G.ground?[[a+12,b-12,a+1,b-5],[a+18,b-12,a+9,b-2],[a+33,b-12,a+44,b-4],[a+38,b-12,a+51,b-9]]
+    :ph?[[a+12,b-12,a+8,b-2],[a+18,b-12,a+25,b-2],[a+33,b-12,a+29,b-2],[a+38,b-12,a+45,b-2]]
+       :[[a+12,b-12,a+17,b-2],[a+18,b-12,a+10,b-2],[a+33,b-12,a+40,b-2],[a+38,b-12,a+32,b-2]];
+  L.forEach(l=>{x.beginPath();x.moveTo(l[0],l[1]);x.lineTo(l[2],l[3]);x.strokeStyle='#141414';x.lineWidth=8;x.stroke();x.strokeStyle='#c48a52';x.lineWidth=4;x.stroke()});
+  x.strokeStyle='#141414';x.lineWidth=2.5;x.fillStyle='#c48a52';
+  x.beginPath();x.ellipse(a+25,b-20,19,12,0,0,7);x.fill();x.stroke();
+  [[a+32,b-39,a+34,b-52,a+41,b-43],[a+44,b-43,a+51,b-52,a+53,b-39]].forEach(e=>{x.beginPath();x.moveTo(e[0],e[1]);x.lineTo(e[2],e[3]);x.lineTo(e[4],e[5]);x.closePath();x.fill();x.stroke()});
+  x.beginPath();x.arc(a+42,b-31,12,0,7);x.fill();x.stroke();
+  x.fillStyle='#fff3dc';x.beginPath();x.ellipse(a+49,b-26,5,4,0,0,7);x.fill();
+  x.fillStyle='#ff2e88';x.beginPath();x.arc(a+53,b-27,1.7,0,7);x.fill();
+  x.fillStyle='#141414';x.beginPath();x.arc(a+46,b-33,1.9,0,7);x.fill();
+  x.lineWidth=2;x.fillStyle='rgba(255,255,255,.4)';
+  x.beginPath();x.arc(a+36,b-33,4.5,0,7);x.fill();x.stroke();
+  x.beginPath();x.arc(a+46,b-33,5.5,0,7);x.fill();x.stroke();
+}
+function drawSplash(cx,cy){
+  x.fillStyle='#2aa7ff';x.strokeStyle='#141414';x.lineWidth=2;
+  for(let i=0;i<12;i++){const an=i*Math.PI/6+.2,r=36+(i%3)*10;x.beginPath();x.ellipse(cx+Math.cos(an)*r,cy+Math.sin(an)*r*.8,4,7,an+Math.PI/2,0,7);x.fill();x.stroke()}
+  x.font="26px 'Permanent Marker',cursive";x.fillStyle='#141414';x.textAlign='center';
+  x.fillText('SPLASH!',Math.min(G.W-70,Math.max(70,cx+46)),Math.max(34,cy-66));
+}
+function draw(){
+  const W=G.W,H=G.H,gy=H-GH;
+  x.clearRect(0,0,W,H);x.fillStyle='#fffdf5';x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(20,20,20,.08)';x.lineWidth=1;x.beginPath();
+  const off=(G.dist*.35)%48;
+  for(let a=-off;a<W;a+=48){x.moveTo(a,0);x.lineTo(a,gy)}
+  for(let b=gy%48;b<gy;b+=48){x.moveTo(0,b);x.lineTo(W,b)}
+  x.stroke();
+  x.fillStyle='#141414';x.fillRect(0,gy,W,GH);
+  x.fillStyle='#ff2e88';const o2=G.dist%60;for(let a=-o2;a<W;a+=60)x.fillRect(a,gy+20,30,6);
+  for(const o of G.obs)drawObs(o,gy);
+  drawCat(CATX,gy-G.y);
+  if(G.over)drawSplash(CATX+CATW/2,gy-G.y-CATH/2);
+}
+
+$('start').addEventListener('click',()=>{
+  $('s0').classList.remove('on');$('s1').classList.add('on');window.scrollTo(0,0);
+  soundOn();startGame();
+});
+$('again').addEventListener('click',()=>{soundOn();startGame()});
+$('arena').addEventListener('pointerdown',e=>{if(G.run){e.preventDefault();jump()}});
+addEventListener('pointerup',release);
+addEventListener('pointercancel',release);
+addEventListener('keydown',e=>{
+  if((e.code==='Space'||e.code==='ArrowUp')&&G.run){e.preventDefault();if(!e.repeat)jump()}
+});
+addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='ArrowUp')release()});
+addEventListener('resize',()=>{if($('s1').classList.contains('on')){size();draw()}});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    cancelAnimationFrame(raf);if(ac)ac.suspend();if(mode==='real')song.pause();
+  }else{
+    if(wantSound){if(ac)ac.resume();if(mode==='real')songPlay()}
+    if(G.run){last=0;raf=requestAnimationFrame(frame)}
+  }
+});
+$('share').addEventListener('click',async()=>{
+  const d=lastDays,t='Fiquei '+d+(d===1?' dia':' dias')+' sem tomar banho no Fuga do Banho. 😼🚿';
+  try{if(navigator.share){await navigator.share({text:t,url:location.href});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t+' '+location.href);$('shareMsg').textContent='Copiado. Agora é só colar na conversa.'}
+  catch(e){$('shareMsg').textContent=t}
+});
+mu();
+if(location.hash==='#teste')window.__jogo={G,step,draw,jump,release,startGame,speed,turn};
+}
+</script>
+</body>
+</html>
