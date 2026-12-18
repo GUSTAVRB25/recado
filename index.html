@@ -85,7 +85,7 @@ li{margin:0 0 8px}
 .link{display:block;margin:12px auto 0;background:none;border:0;font:16px Rubik,sans-serif;text-decoration:underline;color:var(--k);min-height:44px;cursor:pointer}
 
 #rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
-#rain span{position:absolute;top:-40px;animation:fall linear forwards}
+#rain span{position:absolute;top:-70px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -175,7 +175,7 @@ li{margin:0 0 8px}
         <li>O autor se reserva o direito de enrolar o quanto quiser antes de falar.</li>
         <li>É proibido usar print deste recado contra o autor. (Ela vai usar. O autor sabe.)</li>
         <li>Three Days Grace no último volume não constitui perturbação do sossego.</li>
-        <li>Banho: assunto a ser tratado no final.</li>
+        <li>Reclamações só por escrito e com firma reconhecida.</li>
       </ol>
       <div id="arena">
         <button type="button" id="yes" class="btn">Aceito</button>
@@ -211,9 +211,8 @@ li{margin:0 0 8px}
     <h2>O recado</h2>
     <p class="lead" id="rvLead">Tá escondido aí embaixo. Arranha a tela pra revelar.</p>
     <div class="card letter" id="secret">
-      <p class="big">Era só pra você saber que até que eu te acho gatinha.</p>
-      <p>Apesar de você não tomar banho.</p>
-      <p>E, fora isso, você é uma ótima amiga.</p>
+      <p class="big">Não era nada, só um lembrete pra você tomar banho hoje.</p>
+      <p class="big">Beijo 😘</p>
       <p class="sign">Gustavo</p>
       <canvas id="cv" aria-label="Área para arranhar e revelar o recado"></canvas>
     </div>
@@ -449,13 +448,13 @@ function scratch(e){
 function rvUI(){$('cv').classList.toggle('gone',S.rv);$('help').hidden=S.rv;$('again').hidden=!S.rv;$('rvLead').hidden=S.rv}
 function reveal(){
   if(S.rv)return;
-  S.rv=true;rvUI();if(!S.m)crash();party();
+  S.rv=true;rvUI();if(!S.m)crash();setTimeout(()=>{if(S.rv)party()},2000);
 }
 function party(){
   if(calm)return;
-  const c=$('rain'),cols=['#ff2e88','#141414','#fffdf5'];
-  c.innerHTML=Array.from({length:34},(_,i)=>`<span style="left:${(Math.random()*100).toFixed(1)}%;animation-delay:${(Math.random()*1.2).toFixed(2)}s;animation-duration:${(2.2+Math.random()*1.6).toFixed(2)}s;--r:${Math.round(Math.random()*540-270)}deg"><svg viewBox="0 0 24 24" width="26" height="26" fill="${cols[i%3]}" stroke="#141414" stroke-width="1"><ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="4.6" cy="10" r="2.6"/><circle cx="9.4" cy="5.6" r="2.6"/><circle cx="14.6" cy="5.6" r="2.6"/><circle cx="19.4" cy="10" r="2.6"/></svg></span>`).join('');
-  setTimeout(()=>{c.innerHTML=''},4500);
+  const c=$('rain');
+  c.innerHTML=Array.from({length:90},()=>`<span style="left:${(Math.random()*104-4).toFixed(1)}%;font-size:${Math.round(30+Math.random()*30)}px;line-height:1;animation-delay:${(Math.random()*3.2).toFixed(2)}s;animation-duration:${(2.6+Math.random()*2).toFixed(2)}s;--r:${Math.round(Math.random()*90-45)}deg">😘</span>`).join('');
+  setTimeout(()=>{c.innerHTML=''},9000);
 }
 
 function mu(){$('mute').textContent=S.m?'Som: desligado':'Som: ligado'}
